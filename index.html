@@ -132,10 +132,9 @@
         .hero-note { font-size: 13px; color: var(--text-light); margin-top: 0.75rem; }
 
         .help-banner { margin-top: 2rem; background: var(--red-light); border: 1px solid var(--red-mid); border-left: 4px solid var(--red); border-radius: 12px; padding: 1.1rem 1.4rem; max-width: 560px; }
-        .help-banner .help-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); margin-bottom: 0.55rem; }
-        .help-banner .help-tag::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex-shrink: 0; animation: pulse 1.2s infinite; }
         .help-banner .help-headline { font-family: 'DM Serif Display', Georgia, serif; font-size: 22px; color: var(--navy); margin: 0 0 0.35rem; line-height: 1.2; }
         .help-banner p { font-size: 15px; color: var(--text-mid); line-height: 1.6; margin: 0; }
+        .help-banner p:not(.help-headline) + p { margin-top: 0.6rem; }
         .help-banner a.help-call { display: inline-flex; align-items: center; gap: 8px; margin-top: 0.9rem; background: var(--navy); color: var(--white); padding: 11px 20px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; transition: background 0.2s, transform 0.15s; }
         .help-banner a.help-call:hover { background: var(--navy-mid); transform: translateY(-1px); }
 
@@ -275,9 +274,9 @@
             </div>
             <p class="hero-note">Independent, on‑shore support, personalised service.</p>
             <div class="help-banner">
-                <span class="help-tag">August update</span>
                 <p class="help-headline">Still need help? We can get you on track.</p>
                 <p>We're continuing to take on clients who need a program set up and getting checks in place. Some are also finding this a good time to switch to a platform more appropriate, or to someone like us who answer the phone and emails.</p>
+                <p>We have also introduced 'Client Pays' which allows agencies to pass the costs directly onto vendors and purchasers as an option.</p>
                 <a href="mailto:aml@fourfoxes.com.au" class="help-call">Send Brad an email aml@fourfoxes.com.au</a>
             </div>
         </div>
