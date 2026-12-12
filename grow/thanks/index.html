@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanks, your free check is on its way | Four Foxes</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://www.fourfoxes.com.au/grow/thanks/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap" media="print" onload="this.media='all'">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --navy: #0f1f38; --navy-mid: #1a3050;
+            --fox: #c8642a; --fox-text: #a14d1b; --fox-mid: #f1cdb5;
+            --sand: #f5f2ec; --text: #1a1a2e; --text-mid: #4a5568;
+            --white: #ffffff; --border: #e2ddd6;
+            --serif: 'DM Serif Display', Georgia, serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body { font-family: var(--font-sans); color: var(--text); background: var(--sand); line-height: 1.7; font-size: 16px; min-height: 100vh; display: flex; flex-direction: column; }
+        a { color: var(--fox-text); }
+        header { background: var(--white); border-bottom: 1px solid var(--border); padding: 1rem; text-align: center; }
+        .logo { font-family: var(--serif); font-size: 18px; color: var(--navy); text-decoration: none; }
+        .logo span { color: var(--fox-text); }
+        main { flex: 1; padding: 4rem 1.25rem; }
+        .card { max-width: 620px; margin: 0 auto; background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--fox); border-radius: 16px; padding: 2.5rem; }
+        h1 { font-family: var(--serif); font-weight: 400; color: var(--navy); font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin-bottom: 1rem; }
+        p { color: var(--text-mid); }
+        h2 { font-size: 16px; color: var(--navy); margin: 1.75rem 0 0.75rem; }
+        .steps { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 0.9rem; }
+        .steps li { counter-increment: s; position: relative; padding-left: 2.75rem; color: var(--text-mid); }
+        .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--fox); color: var(--white); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+        .btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 2rem; padding: 12px 22px; border-radius: 8px; background: var(--navy); color: var(--white); text-decoration: none; font-weight: 500; }
+        .btn:hover { background: var(--navy-mid); }
+        footer { background: var(--navy); padding: 1.5rem 1rem; text-align: center; font-size: 12px; color: rgba(255,255,255,0.55); }
+        footer a { color: rgba(255,255,255,0.75); }
+        @media (max-width: 640px) { .card { padding: 1.75rem 1.25rem; } main { padding: 2.5rem 1rem; } }
+    </style>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTELW1SDRV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZTELW1SDRV');
+</script>
+</head>
+<body>
+
+<header><a href="/" class="logo">Four Foxes <span>Grow</span></a></header>
+
+<main>
+    <div class="card">
+        <h1>Thanks, your free check is on its way.</h1>
+        <p>We've got your details. Here's what happens next.</p>
+        <h2>What happens next</h2>
+        <ol class="steps">
+            <li>Brad looks up your Google Business Profile and the top 3 businesses on the map near you.</li>
+            <li>We compare reviews, rating, categories, photos, posts, website link and how often reviews get a reply.</li>
+            <li>You get a short report by email within 2 business days. Reply to it with any questions. There's no obligation.</li>
+        </ol>
+        <p style="margin-top:1.5rem">Can't see it after 2 business days? Check your junk folder, or email <a href="mailto:brad@fourfoxes.com.au">brad@fourfoxes.com.au</a>.</p>
+        <a href="/grow/" class="btn">Back to Grow Your Business</a>
+    </div>
+</main>
+
+<footer>© 2026 Four Foxes Consulting. ABN 78 538 005 810 · <a href="/privacy/">Privacy</a></footer>
+
+<script>
+    // Count a lead only when the form on /grow/ was actually sent from this browser tab,
+    // so direct visits and reloads of this page aren't counted.
+    (function () {
+        var sent = false;
+        try { sent = sessionStorage.getItem('growLead') === '1'; sessionStorage.removeItem('growLead'); } catch (e) {}
+        if (sent && typeof gtag === 'function') {
+            gtag('event', 'generate_lead', { lead_source: 'grow_free_check', page_location: location.href });
+        }
+    })();
+</script>
+
+</body>
+</html>

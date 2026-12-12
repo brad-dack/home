@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Business Profile &amp; Reviews, Perth | Four Foxes</title>
+    <meta name="description" content="Get found on Google Maps and win more reviews. Four Foxes manages your Google Business Profile for Perth businesses. Start with a free profile check.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Google Business Profile management and reviews, Perth | Four Foxes">
+    <meta property="og:description" content="Get found on Google Maps and win more reviews from customers who are already happy. Owner-operated, Perth based, no lock-in.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.fourfoxes.com.au/grow/">
+    <link rel="canonical" href="https://www.fourfoxes.com.au/grow/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap" as="style">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap">
+    </noscript>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --navy: #0f1f38; --navy-mid: #1a3050;
+            --fox: #c8642a; --fox-text: #a14d1b; --fox-light: #fbefe7; --fox-mid: #f1cdb5;
+            --sand: #f5f2ec; --text: #1a1a2e; --text-mid: #4a5568; --text-light: #6b7280;
+            --white: #ffffff; --border: #e2ddd6;
+            --serif: 'DM Serif Display', Georgia, serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { font-family: var(--font-sans); color: var(--text); background: var(--white); line-height: 1.7; font-size: 16px; }
+        a { color: var(--fox-text); }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; }
+        .nav-container { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .nav-logo { font-family: var(--serif); font-size: 18px; color: var(--navy); text-decoration: none; letter-spacing: -0.01em; }
+        .nav-logo span { color: var(--fox-text); }
+        .nav-links { display: flex; align-items: center; gap: 1rem; }
+        .nav-link { color: var(--text-mid); text-decoration: none; font-size: 14px; min-height: 44px; display: flex; align-items: center; }
+        .nav-link:hover { color: var(--navy); }
+        .nav-cta { background: var(--navy); color: var(--white); padding: 9px 18px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+        .nav-cta:hover { background: var(--navy-mid); }
+        @media (min-width: 641px) {
+            nav { padding: 0 2rem; height: 64px; }
+            .nav-container { flex-direction: row; justify-content: space-between; height: 100%; }
+            .nav-links { gap: 1.25rem; }
+        }
+
+        section { padding: 88px 2rem; }
+        .container { max-width: 720px; margin: 0 auto; }
+        .section-divider { width: 40px; height: 2px; background: var(--fox); margin-bottom: 1.5rem; }
+        .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fox-text); margin-bottom: 1rem; }
+        h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; color: var(--navy); }
+        h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin-bottom: 1.25rem; max-width: 640px; }
+        h2 { font-size: clamp(27px, 4vw, 38px); line-height: 1.2; margin-bottom: 1rem; }
+        h3 { font-size: 16px; font-weight: 600; color: var(--navy); }
+        .section-intro { font-size: 17px; color: var(--text-mid); max-width: 600px; margin-bottom: 2rem; line-height: 1.75; }
+
+        #hero { padding-top: 140px; padding-bottom: 80px; background: var(--sand); border-bottom: 1px solid var(--border); border-top: 4px solid var(--fox); }
+        .hero-sub { font-size: 18px; color: var(--text-mid); line-height: 1.75; max-width: 560px; }
+        .hero-tag { font-size: 15px; color: var(--navy); font-weight: 500; margin-top: 1rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; align-items: center; }
+
+        .btn-primary { background: var(--navy); color: var(--white); padding: 14px 26px; border-radius: 8px; text-decoration: none; font-size: 16px; font-weight: 500; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s, transform 0.15s; }
+        .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); }
+        .btn-secondary { background: var(--white); color: var(--text-mid); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 15px; border: 1px solid var(--border); min-height: 52px; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-secondary:hover { background: var(--fox-light); color: var(--navy); }
+
+        .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .problem-card { border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.4rem; background: var(--sand); }
+        .problem-card h3 { margin-bottom: 0.35rem; }
+        .problem-card p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+        #how { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 1.1rem; }
+        .steps li { counter-increment: step; position: relative; padding-left: 3rem; font-size: 15px; color: var(--text-mid); line-height: 1.6; }
+        .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--fox); color: var(--white); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+        .steps li strong { display: block; color: var(--navy); font-weight: 600; }
+        .check-points { margin-top: 1.75rem; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; }
+        .check-points h3 { margin-bottom: 0.5rem; }
+        .check-points ul { columns: 2; column-gap: 1.5rem; list-style: none; font-size: 14px; color: var(--text-mid); }
+        .check-points li { break-inside: avoid; padding: 2px 0 2px 1.1rem; position: relative; }
+        .check-points li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--fox); }
+
+        .tick-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--text-mid); }
+        .tick-list li { position: relative; padding-left: 1.6rem; }
+        .tick-list li::before { content: '✓'; position: absolute; left: 0; color: var(--fox-text); font-weight: 700; }
+
+        .plan-card { border: 1px solid var(--border); border-top: 4px solid var(--fox); border-radius: 14px; padding: 1.75rem; background: var(--white); box-shadow: 0 2px 16px rgba(15,31,56,0.05); }
+        .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .plan-head h3 { font-size: 18px; }
+        .price { font-family: var(--serif); color: var(--navy); line-height: 1.1; }
+        .price strong { font-size: 36px; font-weight: 400; }
+        .price span { font-family: var(--font-sans); font-size: 14px; color: var(--text-light); }
+        .price-note { font-size: 13px; color: var(--text-light); margin-top: 1rem; }
+
+        .addon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+        .addon { border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.3rem; background: var(--sand); display: flex; flex-direction: column; gap: 0.4rem; }
+        .addon p { font-size: 14px; color: var(--text-mid); line-height: 1.55; }
+        .addon .addon-price { font-family: var(--serif); font-size: 20px; color: var(--navy); }
+        .addon a { margin-top: auto; font-size: 14px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+
+        #rules { background: var(--white); }
+        .rule-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+        .rule-list li { border-left: 3px solid var(--fox); padding: 0.15rem 0 0.15rem 1rem; font-size: 15px; color: var(--text-mid); }
+        .rule-list strong { color: var(--navy); }
+        .sources { font-size: 13px; color: var(--text-light); margin-top: 1.5rem; line-height: 1.6; }
+
+        #suits { background: var(--sand); border-top: 1px solid var(--border); }
+        .suits-list { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin-top: 0.5rem; }
+        .suits-list li { background: var(--white); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--navy); }
+
+        #about { background-color: var(--navy); }
+        #about h2 { color: var(--white); }
+        #about .eyebrow { color: var(--fox-mid); }
+        #about .section-divider { background: var(--fox-mid); }
+        .about-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2.25rem; background: rgba(255,255,255,0.05); }
+        .about-card p { font-size: 16px; color: rgba(255,255,255,0.8); line-height: 1.85; }
+        .about-card p + p { margin-top: 1rem; }
+        .about-card a { color: var(--fox-mid); }
+        .about-sig { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: rgba(255,255,255,0.55); }
+        .about-sig strong { display: block; color: var(--white); font-weight: 500; font-size: 15px; }
+
+        .faq details { border-bottom: 1px solid var(--border); }
+        .faq summary { cursor: pointer; list-style: none; padding: 1rem 2rem 1rem 0; font-weight: 600; color: var(--navy); position: relative; min-height: 44px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.85rem; font-size: 22px; color: var(--fox-text); font-weight: 400; }
+        .faq details[open] summary::after { content: '−'; }
+        .faq details p { padding: 0 0 1.1rem; font-size: 15px; color: var(--text-mid); }
+
+        #check { background: var(--sand); border-top: 1px solid var(--border); }
+        .form-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; box-shadow: 0 2px 16px rgba(15,31,56,0.07); }
+        .form-sub { font-size: 16px; color: var(--text-mid); margin-bottom: 2rem; }
+        .check-form { display: flex; flex-direction: column; gap: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .field label, .check-form legend { display: block; font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+        .field .opt { font-weight: 400; color: var(--text-light); }
+        .field input { width: 100%; padding: 13px 15px; border-radius: 8px; border: 1px solid var(--border); background: var(--sand); color: var(--text); font-family: var(--font-sans); font-size: 16px; min-height: 48px; outline: none; }
+        .field input:focus { border-color: var(--fox); background: var(--white); }
+        .check-form fieldset { border: 0; }
+        .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .choice { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; min-height: 48px; font-size: 15px; color: var(--text); cursor: pointer; background: var(--white); }
+        .choice:has(input:checked) { border-color: var(--fox); background: var(--fox-light); }
+        .choice input { accent-color: var(--fox); width: 18px; height: 18px; }
+        .btn-submit { background: var(--navy); color: var(--white); border: none; padding: 16px 28px; border-radius: 8px; font-family: var(--font-sans); font-size: 16px; font-weight: 500; cursor: pointer; width: 100%; min-height: 54px; margin-top: 6px; }
+        .btn-submit:hover { background: var(--navy-mid); }
+        .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+        .form-status { font-size: 14px; color: #b42318; min-height: 1em; }
+        .notice { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+        .hp { position: absolute; left: -9999px; top: -9999px; }
+
+        .mobile-cta { display: none; }
+        @media (max-width: 640px) {
+            .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px 1rem calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); transition: transform 0.2s; }
+            .mobile-cta.hidden { transform: translateY(110%); }
+            .mobile-cta a { flex: 1; }
+            body { padding-bottom: 76px; }
+        }
+
+        footer { background: var(--navy); padding: 2.5rem 2rem; }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; flex-wrap: wrap; gap: 1rem; }
+        .footer-logo { font-family: var(--serif); font-size: 16px; color: rgba(255,255,255,0.7); text-decoration: none; }
+        .footer-logo span { color: var(--fox-mid); }
+        .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .footer-links a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+        .footer-links a:hover { color: rgba(255,255,255,0.9); }
+        .footer-copy { font-size: 12px; color: rgba(255,255,255,0.45); margin: 1.5rem auto 0; max-width: 720px; text-align: center; }
+
+        @media (max-width: 640px) {
+            section { padding: 64px 1.25rem; }
+            #hero { padding-top: 120px; }
+            .problem-grid, .addon-grid, .form-row, .choices { grid-template-columns: 1fr; }
+            .check-points ul { columns: 1; }
+            .form-card { padding: 1.75rem 1.25rem; }
+            .about-card { padding: 1.5rem; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .footer-links { justify-content: center; }
+        }
+    </style>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTELW1SDRV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZTELW1SDRV');
+</script>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="/" class="nav-logo">Four Foxes <span>Grow</span></a>
+        <div class="nav-links">
+            <a href="#how" class="nav-link">How it works</a>
+            <a href="#pricing" class="nav-link">Pricing</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#check" class="nav-cta" data-cta="nav">Free check</a>
+        </div>
+    </div>
+</nav>
+
+<section id="hero">
+    <div class="container">
+        <div class="eyebrow">Google Business Profile management, Perth</div>
+        <h1>Get your Perth business found on Google Maps, with more reviews from happy customers.</h1>
+        <p class="hero-sub">Four Foxes manages your Google Business Profile and asks your customers for reviews at the right moment, so more people near you find you, trust you and call you.</p>
+        <p class="hero-tag">Owner‑operated, Perth based, no lock‑in.</p>
+        <div class="actions">
+            <a href="#check" class="btn-primary" data-cta="hero">Get a free Google profile check</a>
+            <a href="#pricing" class="btn-secondary">See what's included</a>
+        </div>
+    </div>
+</section>
+
+<section id="problem">
+    <div class="container">
+        <div class="eyebrow">Why it matters</div>
+        <div class="section-divider"></div>
+        <h2>Why do some local businesses get all the calls from Google?</h2>
+        <p class="section-intro">Because people searching for a local business mostly choose from the three shown on the map, and they choose the one that looks busiest and best reviewed.</p>
+        <div class="problem-grid">
+            <div class="problem-card"><h3>Customers pick from the top 3</h3><p>The map at the top of Google shows three businesses. Most people never scroll past it.</p></div>
+            <div class="problem-card"><h3>Recent reviews win</h3><p>A business with plenty of recent, real reviews looks open, active and trusted.</p></div>
+            <div class="problem-card"><h3>Happy customers rarely review</h3><p>Not unless someone asks them at the right moment, in a way that takes ten seconds.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="how">
+    <div class="container">
+        <div class="eyebrow">How it works</div>
+        <div class="section-divider"></div>
+        <h2>How does the free Google profile check work?</h2>
+        <p class="section-intro">You tell us your business and suburb. We compare your Google Business Profile with the top 3 businesses on the map near you and email you a short report within 2 business days. If it makes sense to work together, it goes like this:</p>
+        <ol class="steps">
+            <li><strong>Free check</strong>We compare your profile with the top 3 near you and show you where the gaps are.</li>
+            <li><strong>Setup</strong>We fix your profile (categories, services, hours, photos, website link) and set up review requests by text.</li>
+            <li><strong>Every month</strong>New posts and photos, replies to your reviews, and a short report on calls, views and reviews.</li>
+        </ol>
+        <div class="check-points">
+            <h3>What the free check compares</h3>
+            <ul>
+                <li>Number of reviews</li>
+                <li>Star rating</li>
+                <li>Categories</li>
+                <li>Photos</li>
+                <li>Posts</li>
+                <li>Website link</li>
+                <li>How often reviews get a reply</li>
+            </ul>
+        </div>
+        <div class="actions">
+            <a href="#check" class="btn-primary" data-cta="how">Get a free Google profile check</a>
+        </div>
+    </div>
+</section>
+
+<!-- PRICES START: every Grow price lives in this section. Prices are ex GST and still being tested. -->
+<section id="pricing">
+    <div class="container">
+        <div class="eyebrow">What's included</div>
+        <div class="section-divider"></div>
+        <h2>What does Google Business Profile management include, and what does it cost?</h2>
+        <p class="section-intro">One monthly plan covers your profile and your reviews. Add the extras only if you need them. All prices are ex GST, with no lock‑in contract.</p>
+
+        <div class="plan-card">
+            <div class="plan-head">
+                <h3>Reviews + Profile plan</h3>
+                <div class="price"><strong>$299</strong> <span>a month, plus $499 setup</span></div>
+            </div>
+            <ul class="tick-list">
+                <li>Review requests sent by text to your customers, at the right moment</li>
+                <li>Profile clean‑up: categories, services, hours, description and website link</li>
+                <li>A new post on your profile every month</li>
+                <li>New photos added to your profile</li>
+                <li>Replies to your Google reviews</li>
+                <li>A short monthly report: views, calls, direction requests and reviews</li>
+            </ul>
+            <p class="price-note">From prices, ex GST. Month to month: no lock‑in contract.</p>
+        </div>
+
+        <h3 style="margin-top:2.5rem">Add‑ons</h3>
+        <div class="addon-grid">
+            <div class="addon">
+                <h3>Missed‑call text‑back</h3>
+                <div class="addon-price">From $39 a month</div>
+                <p>Can't pick up? The caller gets a text straight away, so they don't ring the next business. $39 / $49 / $69 for 50 / 100 / 200 missed calls a month.</p>
+                <a href="#check" data-cta="addon-missed-call" data-goal="Fewer missed calls">Ask about missed‑call text‑back →</a>
+            </div>
+            <div class="addon">
+                <h3>Simple website</h3>
+                <div class="addon-price">From $49 a month</div>
+                <p>A simple, fast site that backs up your Google profile. Hosting and small edits included. $499 setup.</p>
+                <a href="#check" data-cta="addon-website" data-goal="Show up on Maps">Ask about a website →</a>
+            </div>
+            <div class="addon">
+                <h3>Local Boards ad spot</h3>
+                <div class="addon-price">$599 a year</div>
+                <p>A spot for your business on <a href="https://localboards.com.au/" rel="noopener">Local Boards</a>, our local business noticeboards.</p>
+                <a href="#check" data-cta="addon-local-boards" data-goal="Not sure">Ask about an ad spot →</a>
+            </div>
+        </div>
+        <div class="actions">
+            <a href="#check" class="btn-primary" data-cta="pricing">Get a free Google profile check</a>
+        </div>
+    </div>
+</section>
+<!-- PRICES END -->
+
+<section id="rules">
+    <div class="container">
+        <div class="eyebrow">How we ask for reviews</div>
+        <div class="section-divider"></div>
+        <h2>How do you get more Google reviews without breaking Google's rules?</h2>
+        <p class="section-intro">Ask every customer, the same way, soon after the job, and make it easy. That is all we do. It also keeps your profile safe: Google removes reviews, and can restrict profiles, when the rules are broken.</p>
+        <ul class="rule-list">
+            <li><strong>Every customer gets the same request.</strong> We don't filter out customers who might be unhappy first. Google doesn't allow asking only happy customers.</li>
+            <li><strong>No fake reviews, ever.</strong> No reviews from staff, family or people who were never customers, and no paying or discounting for reviews.</li>
+            <li><strong>Every text says who it's from and how to opt out.</strong> Under the Spam Act, messages must identify the sender and include a working unsubscribe.</li>
+        </ul>
+        <p class="sources">Sources: <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en-AU" rel="noopener">Google Maps prohibited and restricted content policy</a> · <a href="https://www.acma.gov.au/avoid-sending-spam" rel="noopener">ACMA: avoid sending spam</a> · <a href="https://www.accc.gov.au/business/advertising-and-promotions/online-reviews-for-product-and-services" rel="noopener">ACCC: online reviews</a>. Checked 12 December 2026. General information, not legal advice.</p>
+    </div>
+</section>
+
+<section id="suits">
+    <div class="container">
+        <div class="eyebrow">Who it suits</div>
+        <h2>Who is it for?</h2>
+        <p class="section-intro" style="margin-bottom:1rem">Perth businesses where customers search Google before they call or walk in.</p>
+        <ul class="suits-list">
+            <li>Trades</li>
+            <li>Clinics and allied health</li>
+            <li>Salons and barbers</li>
+            <li>Cafes</li>
+            <li>Real estate agencies</li>
+        </ul>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <div class="eyebrow">About</div>
+        <div class="section-divider"></div>
+        <h2>Who's behind Four Foxes?</h2>
+        <div class="about-card">
+            <p>I'm Brad, and I run Four Foxes Consulting from Perth. You may know us from <a href="/aml/">AML compliance for real estate agencies</a>, where the aim has always been the same: practical help for small businesses, priced fairly, without the enterprise software or long contracts.</p>
+            <p>Grow exists because I kept seeing good local businesses lose work to competitors who simply looked busier on Google. The fix usually isn't complicated. It just needs someone to do it every month, properly, and within the rules. That's what this is.</p>
+            <div class="about-sig"><strong>Brad Dack</strong>Founder, Four Foxes Consulting</div>
+        </div>
+    </div>
+</section>
+
+<section id="faq">
+    <div class="container faq">
+        <div class="eyebrow">FAQ</div>
+        <div class="section-divider"></div>
+        <h2>Common questions</h2>
+        <details>
+            <summary>Is there a lock‑in contract?</summary>
+            <p>No. The plan is month to month. You can stop with notice before your next month starts, and your Google profile stays yours.</p>
+        </details>
+        <details>
+            <summary>What access do you need from me?</summary>
+            <p>Manager access to your Google Business Profile (formerly Google My Business), which you grant from your own Google account and can remove at any time. For review requests, we need your customers' first names and mobile numbers as jobs finish.</p>
+        </details>
+        <details>
+            <summary>How long until I get more reviews?</summary>
+            <p>Most businesses see new reviews within the first few weeks of sending requests. How many depends on how many customers you serve each month. We don't promise rankings or numbers, because nobody honestly can.</p>
+        </details>
+        <details>
+            <summary>I already have a website. Do I need yours?</summary>
+            <p>No. If your site works and links properly from your profile, keep it. The website add‑on is for businesses without one, or with one that's out of date.</p>
+        </details>
+        <details>
+            <summary>What does the monthly report show?</summary>
+            <p>How many people saw your profile, how many called, asked for directions or visited your website, how many new reviews came in and your rating, plus what we did that month.</p>
+        </details>
+        <details>
+            <summary>Do your prices include GST?</summary>
+            <p>No. All prices on this page are ex GST. GST is added on the invoice.</p>
+        </details>
+    </div>
+</section>
+
+<section id="check">
+    <div class="container">
+        <div class="form-card">
+            <div class="eyebrow">Free Google profile check</div>
+            <div class="section-divider"></div>
+            <h2>See how your profile compares with the top 3 near you.</h2>
+            <p class="form-sub">Free, no obligation. You'll get a short report by email within 2 business days.</p>
+            <form class="check-form" id="checkForm" action="https://formspree.io/f/mvzvzreb" method="POST" novalidate>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="cf-business">Business name</label>
+                        <input id="cf-business" name="business" type="text" autocomplete="organization" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-suburb">Suburb</label>
+                        <input id="cf-suburb" name="suburb" type="text" autocomplete="address-level2" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="cf-website">Website <span class="opt">(optional)</span></label>
+                    <input id="cf-website" name="website" type="text" inputmode="url" autocomplete="url">
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="cf-name">Your name</label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-email">Email</label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="cf-mobile">Mobile <span class="opt">(optional)</span></label>
+                    <input id="cf-mobile" name="mobile" type="tel" autocomplete="tel">
+                </div>
+                <fieldset>
+                    <legend>What matters most?</legend>
+                    <div class="choices">
+                        <label class="choice"><input type="radio" name="goal" value="More reviews"> More reviews</label>
+                        <label class="choice"><input type="radio" name="goal" value="Show up on Maps"> Show up on Maps</label>
+                        <label class="choice"><input type="radio" name="goal" value="Fewer missed calls"> Fewer missed calls</label>
+                        <label class="choice"><input type="radio" name="goal" value="Not sure" checked> Not sure</label>
+                    </div>
+                </fieldset>
+                <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="_subject" id="cf-subject" value="Free Google profile check">
+                <input type="hidden" name="source" value="fourfoxes.com.au/grow/">
+                <button type="submit" class="btn-submit">Get my free check</button>
+                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                <p class="notice">We use these details to prepare your check and reply to you, and won't add you to a mailing list. Form submissions are handled by Formspree. See our <a href="/privacy/">privacy policy</a>.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="mobile-cta hidden" id="mobileCta">
+    <a href="#check" class="btn-primary" data-cta="sticky">Get a free Google profile check</a>
+</div>
+
+<footer>
+    <div class="footer-inner">
+        <a href="/" class="footer-logo">Four Foxes <span>Consulting</span></a>
+        <div class="footer-links">
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="/aml/">AML for real estate</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="mailto:brad@fourfoxes.com.au" data-cta="email">brad@fourfoxes.com.au</a>
+        </div>
+    </div>
+    <p class="footer-copy">Last updated 12 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
+</footer>
+
+<script>
+(function () {
+    function track(name, params) { if (typeof gtag === 'function') gtag('event', name, params || {}); }
+
+    var form = document.getElementById('checkForm');
+    var status = document.getElementById('formStatus');
+
+    // Clicks on calls to action; add-on links also preselect "What matters most".
+    document.querySelectorAll('[data-cta]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            track('cta_click', { cta: el.getAttribute('data-cta') });
+            var goal = el.getAttribute('data-goal');
+            if (goal) {
+                var radio = form.querySelector('input[name="goal"][value="' + goal + '"]');
+                if (radio) radio.checked = true;
+            }
+        });
+    });
+
+    var started = false;
+    form.addEventListener('focusin', function () {
+        if (started) return;
+        started = true;
+        track('form_start', { form: 'grow_free_check' });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) {
+            return !el.value.trim();
+        });
+        var email = document.getElementById('cf-email');
+        if (missing.length) {
+            status.textContent = 'Please fill in your business name, suburb, name and email.';
+            missing[0].focus();
+            return;
+        }
+        if (!email.checkValidity()) {
+            status.textContent = 'Please check your email address.';
+            email.focus();
+            return;
+        }
+        document.getElementById('cf-subject').value =
+            'Free Google profile check: ' + document.getElementById('cf-business').value.trim();
+
+        var btn = form.querySelector('.btn-submit');
+        btn.disabled = true;
+        status.textContent = 'Sending…';
+
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            try { sessionStorage.setItem('growLead', '1'); } catch (err) {}
+            location.href = '/grow/thanks/';
+        }).catch(function () {
+            btn.disabled = false;
+            status.innerHTML = 'Sorry, that didn’t send. Please try again, or email <a href="mailto:brad@fourfoxes.com.au">brad@fourfoxes.com.au</a>.';
+        });
+    });
+
+    // Sticky phone button: hidden while the hero's own button or the form is on screen.
+    var bar = document.getElementById('mobileCta');
+    if ('IntersectionObserver' in window) {
+        var visible = {};
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+            bar.classList.toggle('hidden', !!(visible.hero || visible.check));
+        });
+        io.observe(document.getElementById('hero'));
+        io.observe(document.getElementById('check'));
+    }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://www.fourfoxes.com.au/grow/#service",
+  "name": "Google Business Profile management",
+  "serviceType": "Google Business Profile management",
+  "description": "Google Business Profile management and review requests for Perth businesses: profile clean-up, monthly posts and photos, review replies, review requests by text and a monthly report.",
+  "url": "https://www.fourfoxes.com.au/grow/",
+  "areaServed": { "@type": "City", "name": "Perth" },
+  "provider": { "@id": "https://www.fourfoxes.com.au/#organization" }
+}
+</script>
+
+</body>
+</html>

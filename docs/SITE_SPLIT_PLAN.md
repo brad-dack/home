@@ -12,11 +12,11 @@ Target: live before the first GBP client conversations in January 2027.
 | 2. `/aml/` | Done locally, Verify-led merge (see step 2) |
 | 3. how-it-works links | Done locally |
 | 4. Hub at `/` | Done locally, split layout (see step 4) |
-| 5. `/marketing/` | Not started. Hub shows "Coming soon" |
+| 5. `/grow/` | Built locally 12 Dec 2026, see `GROW_PAGES_PLAN.md`. Hub links to it |
 | 6. Privacy | Not started |
-| 7. Structured data | Hub and `/aml/` done, `/marketing/` pending |
+| 7. Structured data | Hub, `/aml/` and `/grow/` done |
 | 8. Sitemap | Done locally (`/aml/` added) |
-| 9. Marketing inbox | Not decided |
+| 9. Marketing inbox | Decided 12 Dec 2026: `brad@fourfoxes.com.au` |
 
 Local preview: `.claude/launch.json` runs `python -m http.server 8781` from the repo root.
 
@@ -28,7 +28,7 @@ fourfoxes.com.au is currently one AML page. Four Foxes now has two lines of busi
 2. **Local marketing**: Google Business Profile (GBP) setup and management, review generation, basic websites
 
 The homepage becomes a neutral hub that points to both. The AML content moves to `/aml/`.
-Marketing gets its own section at `/marketing/`.
+Marketing gets its own section at `/grow/`.
 
 ## Decisions already made
 
@@ -37,7 +37,7 @@ Marketing gets its own section at `/marketing/`.
 - Stay on GitHub Pages, plain HTML/CSS, no build step, no framework.
 - No fake testimonials or invented results anywhere (same rule as the rank-and-rent sites).
 - Verify checks are the main AML business, so `/aml/` leads with Verify and consulting services sit lower down (decided 10 Dec 2026).
-- The "Grow Your Business" side of the hub stays "Coming soon" with no link until `/marketing/` is built, so no empty page gets indexed.
+- The "Grow Your Business" side of the hub stays "Coming soon" with no link until `/grow/` is built, so no empty page gets indexed.
 - The marketing page's lead form feeds the CRM in the rank-and-rent Supabase project (built separately). Until that exists, use mailto.
 
 ## Constraints found in the repo
@@ -58,7 +58,7 @@ Marketing gets its own section at `/marketing/`.
 | `/` | AML landing page | New neutral hub |
 | `/aml/` | does not exist | Current homepage merged with the verify.fourfoxes.com.au landing page, Verify first |
 | `/how-it-works/` | AML guide | **Unchanged URL.** Update internal links only. |
-| `/marketing/` | does not exist | New GBP / reviews / websites landing page |
+| `/grow/` | `grow/index.html` (12 Dec 2026) | GBP / reviews / websites landing page |
 | `/privacy/` | Privacy | Updated to cover marketing data (step 6) |
 | `/collection-notice.html` | AML collection notice | Unchanged |
 | `/collection/`, `/questionnaire/` | AML client tools | Unchanged |
@@ -72,7 +72,7 @@ The homepage currently ranks for AML terms. After the change, `/` no longer hold
 1. **Before changing anything**, record a baseline in Search Console: queries and clicks landing on `/` over the last 3 months. If the property isn't set up yet, set it up first (domain property via DNS TXT).
 2. Keep a short AML block on the hub with a descriptive link ("AML/CTF programs for real estate agencies") to `/aml/`, so the hub still signals AML relevance.
 3. Move the AML JSON-LD offer catalog to `/aml/` (see structured data below).
-4. After deploy: submit the new sitemap and request indexing of `/aml/` and `/marketing/` in Search Console.
+4. After deploy: submit the new sitemap and request indexing of `/aml/` and `/grow/` in Search Console.
 5. Watch for 4 to 6 weeks. Rollback trigger: AML clicks from Search down more than 50% for 3 weeks running with no recovery trend. Rollback means putting the AML content back on `/` and making the hub a section.
 
 ## Old anchor links
@@ -105,7 +105,7 @@ Do this in the same commit that adds this plan, or keep the plan out of the repo
 
 ### 1. Shared CSS
 
-**Deferred.** The hub is small and has its own inline CSS. `/aml/` and how-it-works keep theirs. Revisit when `/marketing/` is built.
+**Deferred.** The hub is small and has its own inline CSS. `/aml/` and how-it-works keep theirs. Revisit when `/grow/` is built.
 
 Original intent: adding two pages to an inline-CSS site means four copies of the same styles. Extract the common rules (variables, nav, footer, buttons, type) into `/assets/site.css` and link it from every page. Page-specific rules stay inline. Keep the current palette and fonts (navy/teal/sand, DM Serif Display headings, system sans body).
 
@@ -143,7 +143,7 @@ Built as a split page with no images and small inline CSS (updated 12 Dec 2026):
    - **Right, Grow Your Business** (eyebrow "For local businesses", sand, fox orange `#c8642a` accent from `GROW_PAGES_PLAN.md`): lead on Maps and reviews leading to more work, or more of the work you want. Four equal points: Google Maps, reviews without chasing, missed-call text-back, simple website. A "Simple, done for you, no stress" note (monthly report, no fake reviews, no lock-in, just results). Greyed "Coming soon", not a link, with "Starting with a free Google profile check." No Grow prices on the hub while they're being tested. When `/grow/` goes live, turn the button into a link to `/grow/`.
 3. Minimal footer: AML, Privacy, Collection Notice, `aml@fourfoxes.com.au`, ABN line.
 
-Not on the hub (dropped from the original plan): About Brad block and the two contact routes. Add the marketing contact route when `/marketing/` launches.
+Not on the hub (dropped from the original plan): About Brad block and the two contact routes. Add the marketing contact route when `/grow/` launches.
 
 Meta (done):
 - Title: `Four Foxes | AML compliance and local marketing, Perth`
@@ -152,7 +152,7 @@ Meta (done):
 - GA4 tag as on other pages.
 - Old-anchor redirect script in `<head>` (tested: `/#verify` on a fresh load lands on `/aml/#verify`).
 
-### 5. Build `/marketing/`
+### 5. Build `/grow/`
 
 Audience: Perth local businesses and existing agency clients. Plain English, no jargon ("GBP" spelled out as "Google Business Profile" at first use).
 
@@ -178,12 +178,12 @@ The marketing side collects different data: business owners' contact details for
 
 - Hub (done): `Organization` with the existing `@id` `#organization`, name, logo, email, Perth address, founder. No offer catalog.
 - `/aml/` (done): `ProfessionalService` with `@id` `/aml/#service`, `provider` referencing `#organization`, offer catalog including the $13.50 KYC and $33.50 KYB checks.
-- `/marketing/`: a `ProfessionalService` (or `Service`) for GBP management, `provider` referencing `#organization`. Add offers only once prices are final.
+- `/grow/`: a `ProfessionalService` (or `Service`) for GBP management, `provider` referencing `#organization`. Add offers only once prices are final.
 - Validate each page with Google's Rich Results Test.
 
 ### 8. Sitemap and robots
 
-Done: `/aml/` added and `lastmod` bumped on `/` and `/how-it-works/` (2026-12-10). Add `/marketing/` when it exists. robots.txt needs no change.
+Done: `/aml/` added and `lastmod` bumped on `/` and `/how-it-works/` (2026-12-10). Add `/grow/` when it exists. robots.txt needs no change.
 
 ### 9. Email addresses
 
@@ -191,7 +191,7 @@ AML keeps `aml@fourfoxes.com.au`. Marketing needs its own address (see open deci
 
 ## Test checklist (before pushing to main)
 
-- [x] `/`, `/aml/`, `/how-it-works/` load locally with no broken images or CSS (`/marketing/` not built yet).
+- [x] `/`, `/aml/`, `/how-it-works/` load locally with no broken images or CSS (`/grow/` not built yet).
 - [x] `/#verify` on a fresh load lands on `/aml/#verify` (same script handles `#services` and `#contact`).
 - [x] No links to old `/#...` anchors left in the repo.
 - [x] Canonical and `og:url` correct on `/` and `/aml/`.
@@ -206,8 +206,8 @@ AML keeps `aml@fourfoxes.com.au`. Marketing needs its own address (see open deci
 1. Workflow change (step 0) and this plan.
 2. ~~Shared CSS extraction~~ (deferred).
 3. `/aml/`, how-it-works link updates, hub, anchor script and sitemap in one commit (never deploy `/aml/` without the hub, or the reverse). **Record the Search Console baseline for `/` before pushing this.**
-4. `/marketing/` page, then switch the hub's "Coming soon" to a link.
-5. Privacy update, sitemap entry for `/marketing/`, Search Console submission.
+4. `/grow/` page, then switch the hub's "Coming soon" to a link.
+5. Privacy update, sitemap entry for `/grow/`, Search Console submission.
 
 ## Open decisions
 
@@ -216,6 +216,6 @@ AML keeps `aml@fourfoxes.com.au`. Marketing needs its own address (see open deci
 
 - Marketing inbox: `hello@`, `local@` or `marketing@fourfoxes.com.au`?
 - Section name on the site: "Local marketing", "Google Business Profile" or a short sub-brand?
-- Pricing shown on `/marketing/`: wait for the pricing model.
+- Pricing shown on `/grow/`: wait for the pricing model.
 - Whether the hub shows a phone number (and if so, a Twilio number so calls are logged).
 - If the marketing work ends up under a different ABN (e.g. a separate sole trader), the footer, privacy policy and invoices need the right entity. Confirm with the accountant before launch.

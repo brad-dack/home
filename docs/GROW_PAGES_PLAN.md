@@ -1,6 +1,19 @@
 # Plan: the Grow Your Business pages
 
-Status: planned, not started. Written 12 Dec 2026.
+Status: phase 1 built locally on 12 Dec 2026 (`grow/index.html`, `grow/thanks/index.html`, hub
+button live, privacy and sitemap updated), **not yet committed or deployed**. Written 12 Dec 2026.
+
+Decided 12 Dec 2026:
+- URL `/grow/`; accent fox orange `#c8642a` (`#a14d1b` for text, for contrast).
+- Email: `brad@fourfoxes.com.au` for all Grow contact.
+- Prices: "from" prices, ex GST, all inside the `PRICES START` / `PRICES END` block of `grow/index.html`.
+- Form: Formspree for now, same endpoint as `/aml/` (`mvzvzreb`). To route Grow requests to
+  brad@ separately, create a new Formspree form and swap the `action` URL in `grow/index.html`.
+  Move to `ingest-form` when the CRM exists (needs `sites.twilio_number` and `greeting_text`
+  made nullable, or a placeholder, since Grow has no tracking number).
+- No required tick box: a short collection notice sits under the submit button.
+- Same entity and ABN as AML (Four Foxes Consulting, ABN 78 538 005 810).
+- SEO changes from the pre-build audit are in `SEO.md` (12 Dec 2026).
 Follows `SITE_SPLIT_PLAN.md`. The hub (`/`) already has a "Grow Your Business" card with a
 "Coming soon" button; this plan builds what that button points to.
 
@@ -145,8 +158,5 @@ Where it goes:
 
 ## Open decisions
 
-- `/grow/` vs another URL.
-- Accent colour.
-- Marketing email address.
-- Show prices on the page, or "from" prices and full pricing in the free check report?
-- GST and trading entity.
+- None for phase 1 (see the decisions at the top). Still to do before launch: terms for the
+  monthly plan, a real test submission of the form, and Brad's review of the privacy wording.
