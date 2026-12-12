@@ -3,16 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Four Foxes Consulting - AML Programs & Reviews for Real Estate</title>
-    <meta name="description" content="Four Foxes Consulting helps Australian real estate agencies design AML/CTF programs, run health checks, support AUSTRAC reporting, and implement practical verification tools.">
+    <title>Four Foxes | AML compliance and local marketing, Perth</title>
+    <meta name="description" content="Four Foxes: AML/CTF checks and programs for Australian real estate agencies, and local marketing to help Perth businesses get found on Google Maps and win more reviews.">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Four Foxes Consulting - AML for Real Estate">
-    <meta property="og:description" content="Practical AML programs, health checks, AUSTRAC reporting support, and verification tools built for small to medium real estate agencies.">
+    <meta property="og:title" content="Four Foxes">
+    <meta property="og:description" content="AML/CTF for real estate agencies, and local marketing for Perth businesses.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.fourfoxes.com.au/">
     <link rel="canonical" href="https://www.fourfoxes.com.au/">
 
-    <!-- Preload critical fonts (DM Serif Display is used for headings only; body text uses the system stack) -->
+    <script>
+        // Send old AML anchors (from emails, bookmarks) to their new home.
+        (function () {
+            var map = { '#services': '/aml/#services', '#verify': '/aml/#verify', '#contact': '/aml/#contact' };
+            var t = map[location.hash];
+            if (t) location.replace(t);
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap" as="style">
@@ -25,216 +33,67 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
             --navy: #0f1f38; --navy-mid: #1a3050;
-            --teal: #1a7f6e; --teal-light: #e8f5f2; --teal-mid: #c2e8e0;
-            --sand: #f5f2ec; --text: #1a1a2e; --text-mid: #4a5568; --text-light: #718096;
+            --teal: #1a7f6e; --teal-light: #e8f5f2;
+            --fox: #c8642a; --fox-text: #a14d1b; --fox-light: #fbefe7;
+            --sand: #f5f2ec; --text: #1a1a2e; --text-mid: #4a5568; --text-light: #6b7280;
             --white: #ffffff; --border: #e2ddd6;
-            --red: #d62839; --red-light: #fdecee; --red-mid: #f5b8be;
+            --font-serif: 'DM Serif Display', Georgia, serif;
             --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-        html { scroll-behavior: smooth; }
         body {
-            font-family: var(--font-sans);
-            font-weight: 400;
-            color: var(--text);
-            background: var(--white);
-            line-height: 1.7;
-            font-size: 16px;
+            font-family: var(--font-sans); color: var(--text); background: var(--white);
+            line-height: 1.6; font-size: 16px;
+            min-height: 100vh; display: flex; flex-direction: column;
         }
 
-        nav { 
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100; 
-            background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); 
-            border-bottom: 1px solid var(--border); 
-            padding: 0.75rem 1rem; 
-        }
-        .nav-container {
-            max-width: 720px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .nav-logo { 
-            font-family: 'DM Serif Display', Georgia, serif; 
-            font-size: 18px; color: var(--navy); text-decoration: none; 
-            letter-spacing: -0.01em; 
-        }
-        .nav-logo span { color: var(--teal); }
+        header { text-align: center; padding: 3rem 1rem 2rem; background: var(--white); border-bottom: 1px solid var(--border); }
+        .brand { font-family: var(--font-serif); font-weight: 400; color: var(--navy); font-size: clamp(40px, 7vw, 84px); line-height: 1.05; letter-spacing: -0.02em; }
 
-        .nav-links { 
-            display: flex; align-items: center; gap: 1.25rem; 
-        }
-        .nav-link { 
-            color: var(--text-mid); text-decoration: none; 
-            font-size: 14px; font-weight: 400; 
-            min-height: 44px; display: flex; align-items: center; 
-            transition: color 0.2s; 
-        }
-        .nav-link:hover { color: var(--navy); }
-        .nav-cta { 
-            background: var(--navy); color: var(--white); 
-            padding: 10px 20px; border-radius: 6px; 
-            text-decoration: none; font-size: 14px; font-weight: 500; 
-            min-height: 44px; display: flex; align-items: center; 
-            transition: background 0.2s; 
-        }
-        .nav-cta:hover { background: var(--navy-mid); }
+        /* Vertical split: two full-height columns side by side */
+        main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+        .half { padding: 3rem clamp(1.25rem, 4vw, 3.5rem) 3.5rem; display: flex; flex-direction: column; }
+        .half-inner { max-width: 440px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; flex: 1; }
+        .aml { background: var(--white); border-top: 4px solid var(--teal); }
+        .grow { background: var(--sand); border-top: 4px solid var(--fox); border-left: 1px solid var(--border); }
 
-        /* Desktop: single row layout */
-        @media (min-width: 641px) {
-            nav { padding: 0 2rem; height: 64px; }
-            .nav-container {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-            }
-            .nav-logo { font-size: 18px; }
-        }
+        .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+        .aml .eyebrow { color: var(--teal); }
+        .grow .eyebrow { color: var(--fox-text); }
+        .half h2 { font-family: var(--font-serif); font-weight: 400; color: var(--navy); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; margin-bottom: 0.75rem; }
+        .lead { color: var(--text-mid); margin-bottom: 1.5rem; }
+        .login { margin: -0.25rem 0 1rem; }
 
-        /* Mobile improvements - logo on top, links below */
-        @media (max-width: 640px) {
-            .nav-container { gap: 0.5rem; }
-            .nav-links { gap: 1rem; }
-            .nav-link { font-size: 13.5px; }
-            .nav-cta { padding: 9px 18px; font-size: 13.5px; }
-        }
+        .points { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.75rem; }
+        .points li { position: relative; padding-left: 1.6rem; font-size: 15px; color: var(--text-mid); line-height: 1.5; }
+        .points li strong { color: var(--navy); font-weight: 600; }
+        .points li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+        .aml .points li::before { background: var(--teal); }
+        .grow .points li::before { background: var(--fox); }
 
-        section { padding: 100px 2rem; }
-        .container { max-width: 720px; margin: 0 auto; }
-        .section-divider { width: 40px; height: 2px; background: var(--teal); margin-bottom: 1.5rem; }
-        .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; }
-        h1, h2 { font-family: 'DM Serif Display', Georgia, serif; letter-spacing: -0.02em; color: var(--navy); }
-        h1 { font-size: clamp(36px, 6vw, 54px); line-height: 1.1; margin-bottom: 1.5rem; max-width: 620px; }
-        h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin-bottom: 1.25rem; }
-        .section-intro { font-size: 17px; color: var(--text-mid); font-weight: 300; max-width: 580px; margin-bottom: 3rem; line-height: 1.75; }
+        .note { font-size: 14px; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.75rem; line-height: 1.5; }
+        .aml .note { background: var(--teal-light); color: var(--navy); }
+        .grow .note { background: var(--fox-light); color: var(--navy); }
 
-        #hero { padding-top: 148px; padding-bottom: 96px; background-color: var(--sand); background-image: radial-gradient(circle, #c8c4bc 1px, transparent 1px); background-size: 24px 24px; border-bottom: 1px solid var(--border); position: relative; }
-        #hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(245,242,236,0.4) 0%, rgba(245,242,236,0.85) 60%, rgba(245,242,236,1) 100%); pointer-events: none; }
-        #hero .container { position: relative; z-index: 1; }
+        .actions { margin-top: auto; display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 26px; border-radius: 8px; font-size: 16px; font-weight: 500; text-decoration: none; }
+        .btn-go { background: var(--navy); color: var(--white); transition: background 0.2s, transform 0.15s; }
+        .btn-go:hover { background: var(--navy-mid); transform: translateY(-1px); }
+        .btn-soon { background: var(--white); color: var(--text-light); border: 1px dashed #c8c4bc; cursor: default; }
+        .sub-link { font-size: 14px; color: var(--teal); }
+        .sub-note { font-size: 14px; color: var(--text-light); }
 
-        .deadline-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--teal-light); border: 1px solid var(--teal-mid); color: var(--teal); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 100px; margin-bottom: 2rem; }
-        .deadline-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+        footer { background: var(--navy); padding: 1.75rem 1rem; text-align: center; }
+        .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .footer-links a { font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+        .footer-links a:hover { color: rgba(255,255,255,0.85); }
+        .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 0.5rem; }
 
-        .hero-sub { font-size: 18px; color: var(--text-mid); line-height: 1.75; max-width: 540px; font-weight: 300; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
-
-        .btn-primary { background: var(--navy); color: var(--white); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s, transform 0.15s; }
-        .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); }
-
-        .btn-secondary { background: var(--white); color: var(--text-mid); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 400; border: 1px solid var(--border); min-height: 44px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s; }
-        .btn-secondary:hover { background: var(--teal-light); color: var(--navy); }
-
-        .btn-teal-outline { background: transparent; color: var(--teal); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; border: 1px solid var(--teal-mid); min-height: 44px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s; }
-        .btn-teal-outline:hover { background: var(--teal-light); color: var(--teal); }
-
-        .hero-note { font-size: 13px; color: var(--text-light); margin-top: 0.75rem; }
-
-        .help-banner { margin-top: 2rem; background: var(--red-light); border: 1px solid var(--red-mid); border-left: 4px solid var(--red); border-radius: 12px; padding: 1.1rem 1.4rem; max-width: 560px; }
-        .help-banner .help-headline { font-family: 'DM Serif Display', Georgia, serif; font-size: 22px; color: var(--navy); margin: 0 0 0.35rem; line-height: 1.2; }
-        .help-banner p { font-size: 15px; color: var(--text-mid); line-height: 1.6; margin: 0; }
-        .help-banner p:not(.help-headline) + p { margin-top: 0.6rem; }
-        .help-banner a.help-call { display: inline-flex; align-items: center; gap: 8px; margin-top: 0.9rem; background: var(--navy); color: var(--white); padding: 11px 20px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; transition: background 0.2s, transform 0.15s; }
-        .help-banner a.help-call:hover { background: var(--navy-mid); transform: translateY(-1px); }
-
-        .callout-strip { background: var(--navy); padding: 1.25rem 2rem; text-align: center; }
-        .callout-strip p { color: rgba(255,255,255,0.8); font-size: 15px; font-weight: 300; max-width: 720px; margin: 0 auto; line-height: 1.65; }
-        .callout-strip p strong { color: var(--teal-mid); font-weight: 500; }
-
-        #services { background-color: var(--white); background-image: repeating-linear-gradient(-45deg, transparent, transparent 20px, rgba(226,221,214,0.3) 20px, rgba(226,221,214,0.3) 21px); }
-        .service-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-        .service-card { background: var(--white); border-radius: 14px; border: 1px solid var(--border); padding: 1.75rem 1.75rem 1.5rem; }
-        .service-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; }
-        .service-title { font-size: 16px; font-weight: 500; color: var(--navy); }
-        .service-price { font-family: 'DM Serif Display', Georgia, serif; font-size: 20px; color: var(--navy); white-space: nowrap; }
-        .service-tagline { font-size: 14px; color: var(--text-light); margin-bottom: 1rem; }
-        .service-columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr); gap: 1.25rem; }
-        .service-col-title { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 0.5rem; }
-        .service-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-mid); }
-        .service-list li::before { content: '• '; color: var(--teal); margin-right: 2px; }
-        .service-footnote { font-size: 13px; color: var(--text-light); margin-top: 0.75rem; }
-
-        .how-it-works-banner { margin-top: 2.5rem; background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-        .how-it-works-banner p { font-size: 15px; color: var(--teal); font-weight: 300; line-height: 1.5; }
-        .how-it-works-banner p strong { font-weight: 500; display: block; margin-bottom: 2px; }
-        .btn-teal { background: var(--teal); color: var(--white); padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; transition: background 0.2s; flex-shrink: 0; }
-        .btn-teal:hover { background: #158a77; }
-
-        /* Prominent price highlight */
-        .price-highlight {
-            display: inline-block;
-            background: var(--teal);
-            color: white;
-            font-weight: 600;
-            font-size: 15px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            margin: 12px 0 16px;
-            box-shadow: 0 2px 8px rgba(26, 127, 110, 0.25);
-        }
-
-        #verify { background: var(--white); border-top: 3px solid var(--teal); }
-        .verify-card { border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 1.75rem 1.5rem; background: var(--sand); margin-top: 1.75rem; }
-        .verify-hero { display: block; width: calc(100% + 3.5rem); max-width: none; height: auto; aspect-ratio: 1296 / 864; margin: -1.75rem -1.75rem 1.5rem; border-radius: 14px 14px 0 0; }
-        .verify-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: var(--white); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
-        .verify-pill span { width: 6px; height: 6px; border-radius: 999px; background: var(--teal); }
-        .verify-card p { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 1rem; }
-        .verify-meta { font-size: 13px; color: var(--text-light); }
-        .verify-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1rem; }
-        .btn-outline { border-radius: 8px; padding: 10px 20px; border: 1px solid var(--navy); color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 500; background: transparent; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; transition: background 0.2s, color 0.2s; }
-        .btn-outline:hover { background: var(--navy); color: var(--white); }
-
-        #approach { background-color: var(--navy); background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; }
-        #approach .eyebrow { color: var(--teal-mid); }
-        #approach h2 { color: var(--white); }
-        #approach .section-divider { background: var(--teal-mid); }
-        .approach-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2.5rem; background: rgba(255,255,255,0.05); margin-top: 2rem; }
-        .approach-card p { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.85; font-weight: 300; }
-        .approach-card p + p { margin-top: 1rem; }
-        .approach-sig { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: rgba(255,255,255,0.4); }
-        .approach-sig strong { display: block; color: var(--white); font-weight: 500; font-size: 15px; margin-bottom: 2px; }
-
-        #contact { background-color: var(--sand); background-image: radial-gradient(circle, #c8c4bc 1px, transparent 1px); background-size: 24px 24px; position: relative; }
-        #contact::after { content: ''; position: absolute; inset: 0; background: rgba(245,242,236,0.75); pointer-events: none; }
-        #contact .container { position: relative; z-index: 1; }
-        .contact-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 3rem; box-shadow: 0 2px 16px rgba(15,31,56,0.07); }
-        .contact-sub { font-size: 16px; color: var(--text-mid); font-weight: 300; line-height: 1.75; margin-top: 1rem; margin-bottom: 2.5rem; }
-        .contact-form { display: flex; flex-direction: column; gap: 14px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .contact-form input, .contact-form textarea { width: 100%; padding: 14px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--sand); color: var(--text); font-family: var(--font-sans); font-size: 15px; outline: none; transition: border-color 0.2s, background 0.2s; min-height: 44px; }
-        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--teal); background: var(--white); }
-        .contact-form textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
-        .btn-contact { background: var(--navy); color: var(--white); border: none; padding: 16px 28px; border-radius: 8px; font-family: var(--font-sans); font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.15s; width: 100%; margin-top: 6px; min-height: 52px; }
-        .btn-contact:hover { background: var(--navy-mid); transform: translateY(-1px); }
-        .form-reassurance { font-size: 13px; color: var(--text-light); text-align: center; margin-top: 4px; }
-        .success-msg { display: none; background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: 10px; padding: 1.25rem 1.5rem; color: var(--teal); font-size: 15px; margin-top: 1rem; line-height: 1.6; }
-
-        footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); padding: 2.5rem 2rem; }
-        .footer-inner { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; flex-wrap: wrap; gap: 1rem; }
-        .footer-logo { font-family: 'DM Serif Display', Georgia, serif; font-size: 16px; color: rgba(255,255,255,0.6); text-decoration: none; }
-        .footer-logo span { color: var(--teal-mid); }
-        .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-        .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; min-height: 44px; display: flex; align-items: center; }
-        .footer-links a:hover { color: rgba(255,255,255,0.75); }
-        .footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); margin-top: 1.5rem; max-width: 720px; margin-left: auto; margin-right: auto; text-align: center; }
-
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .hero-content > * { animation: fadeUp 0.6s ease both; }
-        .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
-        .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
-        .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
-        .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
-
-        @media (max-width: 640px) {
-            section { padding: 72px 1.25rem; }
-            #hero { padding-top: 112px; }
-            .service-columns { grid-template-columns: 1fr; }
-            .how-it-works-banner { flex-direction: column; align-items: flex-start; }
-            .form-row { grid-template-columns: 1fr; }
-            .footer-inner { flex-direction: column; text-align: center; }
-            .footer-links { justify-content: center; }
-            .contact-card { padding: 2rem 1.25rem; }
+        /* Only phones stack: two columns below ~600px are too narrow to read */
+        @media (max-width: 599px) {
+            header { padding: 2.5rem 1rem 1.5rem; }
+            main { grid-template-columns: 1fr; }
+            .half { padding: 2.25rem 1rem 2.5rem; }
+            .grow { border-left: 0; }
         }
     </style>
     <!-- Google tag (gtag.js) -->
@@ -249,201 +108,66 @@
 </head>
 <body>
 
-<nav>
-    <div class="nav-container">
-        <a href="#" class="nav-logo">Four Foxes <span>Consulting</span></a>
-        <div class="nav-links">
-            <a href="#services" class="nav-link">Services</a>
-            <a href="/how-it-works/" class="nav-link">How it works</a>
-            <a href="#verify" class="nav-link">Verify</a>
-            <a href="#contact" class="nav-cta">Contact</a>
-        </div>
-    </div>
-</nav>
+<header>
+    <h1 class="brand">Four Foxes Consulting</h1>
+</header>
 
-<section id="hero">
-    <div class="container">
-        <div class="hero-content">
-            <div class="deadline-badge">AML laws took effect 1 July 2026</div>
-            <h1>Practical AML programs for real estate. Right-sized, not overbuilt.</h1>
-            <p class="hero-sub">Four Foxes Consulting helps small and medium sized agencies with their preparation for Anti-Money Laundering (AML) / Counter-Terrorism Funding (CTF) requirements – from drafting the program to health checks, AUSTRAC reporting and simple verification tools.</p>
-            <div class="hero-actions">
-                <a href="#contact" class="btn-primary">Book a quick chat</a>
-                <a href="#services" class="btn-primary">View services</a>
-                <a href="https://verify.fourfoxes.com.au/" class="btn-primary">$13.50 per check</a>
-            </div>
-            <p class="hero-note">Independent, on‑shore support, personalised service.</p>
-            <div class="help-banner">
-                <p class="help-headline">Still need help? We can get you on track.</p>
-                <p>We're continuing to take on clients who need a program set up and getting checks in place. Some are also finding this a good time to switch to a platform more appropriate, or to someone like us who answer the phone and emails.</p>
-                <p>We have also introduced 'Client Pays' which allows agencies to pass the costs directly onto vendors and purchasers as an option.</p>
-                <a href="mailto:aml@fourfoxes.com.au" class="help-call">Send Brad an email aml@fourfoxes.com.au</a>
+<main>
+    <section class="half aml">
+        <div class="half-inner">
+            <div class="eyebrow">For real estate agencies</div>
+            <h2>AML for real estate</h2>
+            <p class="login"><a href="https://verify.fourfoxes.com.au/agent-login.html" class="sub-link">Already a client? Agent login</a></p>
+            <p class="lead">Practical AML/CTF support for small and medium agencies, without enterprise software or lock‑in contracts.</p>
+            <ul class="points">
+                <li><strong>ID checks from $13.50.</strong> KYC, PEP and sanctions screening with Verify. Your client completes a branded link on their phone.</li>
+                <li><strong>Business checks $33.50.</strong> Entity verification and beneficial owners included.</li>
+                <li><strong>Full audit trail.</strong> Time‑stamped records ready for AUSTRAC enquiries.</li>
+                <li><strong>Programs and reviews.</strong> AML/CTF program setup from $499, health checks and independent reviews.</li>
+            </ul>
+            <p class="note"><strong>Client Pays:</strong> have vendors and purchasers pay for their own check, so your agency doesn't.</p>
+            <div class="actions">
+                <a href="/aml/" class="btn btn-go">AML/CTF for real estate agencies →</a>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<div class="callout-strip">
-    <p>Most AML platforms are built for big groups and long contracts – we focus on <strong>fit‑for‑purpose programs, light processes and tools that suit your business.</strong></p>
-</div>
-
-<section id="services">
-    <div class="container">
-        <div class="eyebrow">Services</div>
-        <div class="section-divider"></div>
-        <h2>From first program draft to independent review.</h2>
-        <p class="section-intro">Start where you are. Whether you need a first AML/CTF program, a bi‑annual health check, help with AUSTRAC reporting, or a full independent review, we can right‑size the work to your agency.</p>
-        <p class="section-intro"><strong>Important:</strong> Our services provide guidance, documentation support and operational assistance. We do not certify compliance or make regulatory determinations. You remain responsible for meeting your obligations under applicable laws.</p>
-
-        <div class="service-grid">
-            <article class="service-card">
-                <div class="service-header"><div class="service-title">AML/CTF Program Setup (Parts A & B)</div><div class="service-price">From $499</div></div>
-                <p class="service-tagline">Designing a practical, documented AML program tailored to how your agency actually operates.</p>
-                <div class="service-columns">
-                    <div><div class="service-col-title">Part A – Framework</div><ul class="service-list"><li>Review of regulatory guidance and AML risk considerations.</li><li>Assessment of your business model and operational structure.</li><li>Identification of key risks across customers, transactions and geography.</li><li>Development of a documented AML risk assessment and risk appetite.</li><li>Drafting or co‑designing your AML Program Part A (policies, procedures, controls).</li></ul></div>
-                    <div><div class="service-col-title">Part B – CDD</div><ul class="service-list"><li>Design of practical customer identification and verification processes.</li><li>CDD procedures that work with your existing workflows.</li><li>Guidance on verification options: manual, pay‑per‑use tools, low‑cost services, or full platforms.</li><li>Documentation of your AML Program Part B framework.</li></ul></div>
-                </div>
-                <p class="service-footnote">Delivered collaboratively so your program is usable day‑to‑day, not a binder that sits on a shelf.</p>
-            </article>
-
-            <article class="service-card">
-                <div class="service-header"><div class="service-title">Health Check (recommended bi‑annual)</div><div class="service-price">From $399 + $8 / file checked</div></div>
-                <p class="service-tagline">A review of whether your program is in place and operating as intended.</p>
-                <div class="service-columns">
-                    <div><div class="service-col-title">What we review</div><ul class="service-list"><li>Existing AML documentation and program content.</li><li>Evidence of training and awareness across your team.</li><li>Sampling of onboarding and verification files (15% sample).</li></ul></div>
-                    <div><div class="service-col-title">What you receive</div><ul class="service-list"><li>Operational testing of key processes.</li><li>Practical recommendations prioritised by risk and effort.</li><li>A concise report you can table with your principals or governing body.</li></ul></div>
-                </div>
-                <p class="service-footnote">Designed to be repeated every 6 months to keep your program on track. Good timing is just before your Annual Compliance Report is due to AUSTRAC!</p>
-            </article>
-
-            <article class="service-card">
-                <div class="service-header"><div class="service-title">Independent Review</div><div class="service-price">$1,999 + $20 / file checked</div></div>
-                <p class="service-tagline">A deeper, independent review of your AML program, operations and evidence.</p>
-                <div class="service-columns">
-                    <div><div class="service-col-title">Scope</div><ul class="service-list"><li>Review of AML/CTF Program Parts A & B.</li><li>Training compliance and competency checks.</li><li>Operational testing of key processes (25% sample from previous year).</li></ul></div>
-                    <div><div class="service-col-title">Outcome</div><ul class="service-list"><li>Detailed findings and remediation recommendations.</li><li>Report suitable for your governing body and to assist with regulatory enquiries.</li><li>Optional follow‑up support to implement changes.</li></ul></div>
-                </div>
-                <p class="service-footnote">Independent reviews are generally required every 2–3 years, depending on your obligations, by an entity not involved in the setup or maintenance of your program. AUSTRAC will notify you when your audit due, then give us a call.</p>
-            </article>
-        </div>
-
-        <div class="how-it-works-banner">
-            <p><strong>Not sure where to start?</strong>See the full AML compliance journey — step by step, with costs at each stage.</p>
-            <a href="/how-it-works/" class="btn-teal">See how it works →</a>
-        </div>
-    </div>
-</section>
-
-<section id="verify">
-    <div class="container">
-        <div class="eyebrow">Verify by Four Foxes</div>
-        <div class="section-divider"></div>
-        <h2>Verification without the platform lock‑in.</h2>
-        <p class="section-intro">Alongside program work, we offer a simple, pay‑per‑check Know Your Customer (KYC) / Know Your Business (KYB) tool built specifically for medium, small and boutique real estate agencies that don't want full‑blown enterprise software.</p>
-        
-        <div class="price-highlight">$13.50 per individual check with Four Foxes</div>
-
-        <div class="verify-card">
-            <picture>
-                <source srcset="fourfoxes_combo_hero.webp" type="image/webp">
-                <img src="fourfoxes_combo_hero.png" alt="Customers verify on their phone; results land in your dashboard for AML review." class="verify-hero" width="1296" height="864" decoding="async" fetchpriority="high">
-            </picture>
-            <div class="verify-pill"><span></span> Product spotlight</div>
-            <p>Verify powered by Four Foxes lets you send branded verification links to your clients, capture identification details, run KYC/PEP/sanctions checks and receive a complete audit trail – all billed per check, with no subscriptions or lock‑in contracts.</p>
-            <p class="verify-meta">Use it as a verification tool that sits alongside existing manual processes, keeping your program right-sized to your business.</p>
-            <div class="verify-actions">
-                <a href="https://verify.fourfoxes.com.au/" class="btn-outline">Visit Verify site</a>
-                <a href="#contact" class="btn-secondary">Ask how Verify fits your program</a>
+    <section class="half grow">
+        <div class="half-inner">
+            <div class="eyebrow">For local businesses</div>
+            <h2>Grow Your Business</h2>
+            <p class="lead">Get found on Google Maps and get more reviews from customers who are already happy. That means more work, or if you're busy enough already, more of the work you actually want.</p>
+            <ul class="points">
+                <li><strong>Show up on Google Maps.</strong> Customers pick from the top 3. We set up and look after your Google profile so you're in the running.</li>
+                <li><strong>More reviews, without chasing.</strong> Add a customer and we text them a review request at the right moment.</li>
+                <li><strong>Never lose a job to a missed call.</strong> Can't pick up? They get a text back straight away, so they don't ring the next business.</li>
+                <li><strong>A simple website that just works.</strong> Hosted, kept up to date and built to back up your Google profile.</li>
+            </ul>
+            <p class="note"><strong>Simple, done for you, no stress.</strong> We handle the tech and send you a short monthly report. No fake reviews, no lock‑in. Just results.</p>
+            <div class="actions">
+                <span class="btn btn-soon" aria-disabled="true">Coming soon</span>
+                <span class="sub-note">Starting with a free Google profile check.</span>
             </div>
         </div>
-    </div>
-</section>
-
-<section id="approach">
-    <div class="container">
-        <div class="eyebrow">Approach</div>
-        <div class="section-divider"></div>
-        <h2>Personalised, relationship‑first support.</h2>
-        <div class="approach-card">
-            <p>Four Foxes Consulting started after seeing smaller agencies pushed toward expensive, complex compliance platforms that did not match their size, risk or budget. Instead of forcing one system, we focus on combining the right tools with practical processes that people can actually follow.</p>
-            <p>My background includes helping build operations and processes in an ASX‑listed business, and I bring that structure to independent agencies without the enterprise overhead. The aim is simple: support your approach to meeting AUSTRAC requirements today, while building a foundation for ongoing reviews, audits and reporting.</p>
-            <div class="approach-sig"><strong>Brad</strong>Founder, Four Foxes Consulting</div>
-        </div>
-    </div>
-</section>
-
-<section id="contact">
-    <div class="container">
-        <div class="contact-card">
-            <div class="eyebrow">Get in touch</div>
-            <div class="section-divider"></div>
-            <h2>Still working through AML for July 1?</h2>
-            <p class="contact-sub">If you would like a practical, low‑friction way to get ready (or a just second set of eyes on what you have) send a quick note below. We will reply personally and let you know what makes sense for your agency size and risk.</p>
-            <form class="contact-form" id="contactForm" action="https://formspree.io/f/mvzvzreb" method="POST">
-                <div class="form-row">
-                    <input type="text" name="name" placeholder="Your name" required>
-                    <input type="email" name="email" placeholder="Email address" required>
-                </div>
-                <input type="text" name="agency" placeholder="Agency name (optional)">
-                <textarea name="message" placeholder="What are you most concerned about? (optional)"></textarea>
-                <button type="submit" class="btn-contact">Send message</button>
-                <p class="form-reassurance">No spam. No pushy sales calls. Just a short, honest conversation about what you need.</p>
-            </form>
-            <div class="success-msg" id="successMsg">Thanks for reaching out. We will be in touch shortly with next steps and options tailored to your agency.</div>
-        </div>
-    </div>
-</section>
+    </section>
+</main>
 
 <footer>
-    <div class="footer-inner">
-        <a href="#" class="footer-logo">Four Foxes <span>Consulting</span></a>
-        <div class="footer-links">
-            <a href="#services">Services</a>
-            <a href="/how-it-works/">How it works</a>
-            <a href="#verify">Verify</a>
-            <a href="#contact">Contact</a>
-            <a href="/privacy/">Privacy</a>
-            <a href="/collection-notice.html">Collection Notice</a>
-            <a href="mailto:aml@fourfoxes.com.au">Email us</a>
-        </div>
+    <div class="footer-links">
+        <a href="/aml/">AML</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/collection-notice.html">Collection Notice</a>
+        <a href="mailto:aml@fourfoxes.com.au">aml@fourfoxes.com.au</a>
     </div>
     <p class="footer-copy">© 2026 Four Foxes Consulting. ABN 78 538 005 810 · fourfoxes.com.au</p>
 </footer>
 
-<script>
-    document.getElementById('contactForm').addEventListener('submit', function() {
-        const form = this;
-        if (typeof gtag === 'function') {
-            gtag('event', 'generate_lead', {
-                event_category: 'contact_form',
-                page_location: window.location.href
-            });
-        }
-        setTimeout(function() {
-            form.style.display = 'none';
-            document.getElementById('successMsg').style.display = 'block';
-        }, 100);
-    });
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) { 
-                e.preventDefault(); 
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' }); 
-            }
-        });
-    });
-</script>
-
-<!-- JSON-LD Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   "@id": "https://www.fourfoxes.com.au/#organization",
   "name": "Four Foxes Consulting",
-  "description": "Practical AML/CTF compliance programs, health checks, AUSTRAC reporting support and verification tools designed specifically for small to medium Australian real estate agencies.",
   "url": "https://www.fourfoxes.com.au/",
   "logo": "https://www.fourfoxes.com.au/logo.png",
   "email": "aml@fourfoxes.com.au",
@@ -453,42 +177,7 @@
     "addressRegion": "Western Australia",
     "addressCountry": "AU"
   },
-  "founder": {
-    "@type": "Person",
-    "name": "Brad Dack"
-  },
-  "serviceType": "AML/CTF Compliance Consulting",
-  "areaServed": "Australia",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "AML Services for Real Estate",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "price": "499",
-        "priceCurrency": "AUD",
-        "itemOffered": { "@type": "Service", "name": "AML/CTF Program Setup (Parts A & B)" }
-      },
-      {
-        "@type": "Offer",
-        "price": "399",
-        "priceCurrency": "AUD",
-        "itemOffered": { "@type": "Service", "name": "AML Health Check" }
-      },
-      {
-        "@type": "Offer",
-        "price": "1999",
-        "priceCurrency": "AUD",
-        "itemOffered": { "@type": "Service", "name": "Independent AML Review" }
-      },
-      {
-        "@type": "Offer",
-        "price": "13.50",
-        "priceCurrency": "AUD",
-        "itemOffered": { "@type": "Service", "name": "KYC/KYB Verification Checks" }
-      }
-    ]
-  }
+  "founder": { "@type": "Person", "name": "Brad Dack" }
 }
 </script>
 
