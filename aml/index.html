@@ -240,6 +240,9 @@
         .contact-form input, .contact-form textarea { width: 100%; padding: 14px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--sand); color: var(--text); font-family: var(--font-sans); font-size: 15px; outline: none; transition: border-color 0.2s, background 0.2s; min-height: 44px; }
         .contact-form input:focus, .contact-form textarea:focus { border-color: var(--teal); background: var(--white); }
         .contact-form textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+        .contact-form .hp { position: absolute; left: -9999px; top: -9999px; width: 1px; min-height: 0; }
+        .cf-turnstile { min-height: 65px; }
+        .form-error { font-size: 14px; color: #b42318; min-height: 1em; margin: 0; }
         .btn-contact { background: var(--navy); color: var(--white); border: none; padding: 16px 28px; border-radius: 8px; font-family: var(--font-sans); font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.15s; width: 100%; margin-top: 6px; min-height: 52px; }
         .btn-contact:hover { background: var(--navy-mid); transform: translateY(-1px); }
         .form-reassurance { font-size: 13px; color: var(--text-light); text-align: center; margin-top: 4px; }
@@ -458,14 +461,19 @@
             <div class="section-divider"></div>
             <h2>Already taking listings without checks in place?</h2>
             <p class="contact-sub">Whether you want Verify set up, a program in place, or just a second set of eyes on what you have, send a quick note below. We'll reply personally within one business day and let you know what makes sense for your agency's size and risk.</p>
-            <form class="contact-form" id="contactForm" action="https://formspree.io/f/mvzvzreb" method="POST">
+            <form class="contact-form" id="contactForm" action="https://bnfgnglzswtrvzfqkgjh.functions.supabase.co/site-form" method="POST">
                 <div class="form-row">
                     <input type="text" name="name" placeholder="Your name" required>
                     <input type="email" name="email" placeholder="Email address" required>
                 </div>
                 <input type="text" name="agency" placeholder="Agency name (optional)">
                 <textarea name="message" placeholder="What are you most concerned about? (optional)"></textarea>
+                <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="form" value="aml">
+                <input type="hidden" name="_page" value="/aml/">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAEHD1tLftcrbDXIx" data-size="flexible"></div>
                 <button type="submit" class="btn-contact">Send message</button>
+                <p class="form-error" id="formError" role="status" aria-live="polite"></p>
                 <p class="form-reassurance">No spam. No pushy sales calls. Just a short, honest conversation about what you need.</p>
             </form>
             <div class="success-msg" id="successMsg">Thanks for reaching out. We will be in touch shortly with next steps and options tailored to your agency.</div>
@@ -492,18 +500,39 @@
 </footer>
 
 <script>
-    document.getElementById('contactForm').addEventListener('submit', function() {
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
         const form = this;
-        if (typeof gtag === 'function') {
-            gtag('event', 'generate_lead', {
-                event_category: 'contact_form',
-                page_location: window.location.href
+        const btn = form.querySelector('.btn-contact');
+        const error = document.getElementById('formError');
+        const failed = 'Sorry, that didn’t send. Please try again, or email <a href="mailto:aml@fourfoxes.com.au">aml@fourfoxes.com.au</a>.';
+        btn.disabled = true;
+        error.textContent = 'Sending…';
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+            .then(function(res) {
+                if (res.ok) {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'generate_lead', {
+                            event_category: 'contact_form',
+                            page_location: window.location.href
+                        });
+                    }
+                    form.style.display = 'none';
+                    document.getElementById('successMsg').style.display = 'block';
+                    return;
+                }
+                // A problem the visitor can fix (such as the security check) comes back with a message.
+                return res.json().catch(function() { return {}; }).then(function(body) {
+                    if (window.turnstile) turnstile.reset();
+                    btn.disabled = false;
+                    if (body && body.error && res.status < 500) error.textContent = body.error;
+                    else error.innerHTML = failed;
+                });
+            })
+            .catch(function() {
+                btn.disabled = false;
+                error.innerHTML = failed;
             });
-        }
-        setTimeout(function() {
-            form.style.display = 'none';
-            document.getElementById('successMsg').style.display = 'block';
-        }, 100);
     });
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -576,5 +605,6 @@
 }
 </script>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

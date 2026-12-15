@@ -151,6 +151,7 @@
         .form-status { font-size: 14px; color: #b42318; min-height: 1em; }
         .notice { font-size: 13px; color: var(--text-light); line-height: 1.6; }
         .hp { position: absolute; left: -9999px; top: -9999px; }
+        .cf-turnstile { min-height: 65px; }
 
         .mobile-cta { display: none; }
         @media (max-width: 640px) {
@@ -394,7 +395,7 @@
             <div class="section-divider"></div>
             <h2>See how your profile compares with the top 3 near you.</h2>
             <p class="form-sub">Free, no obligation. You'll get a short report by email within 2 business days.</p>
-            <form class="check-form" id="checkForm" action="https://formspree.io/f/mvzvzreb" method="POST" novalidate>
+            <form class="check-form" id="checkForm" action="https://bnfgnglzswtrvzfqkgjh.functions.supabase.co/site-form" method="POST" novalidate>
                 <div class="form-row">
                     <div class="field">
                         <label for="cf-business">Business name</label>
@@ -433,11 +434,12 @@
                     </div>
                 </fieldset>
                 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <input type="hidden" name="_subject" id="cf-subject" value="Free Google profile check">
-                <input type="hidden" name="source" value="fourfoxes.com.au/grow/">
+                <input type="hidden" name="form" value="grow">
+                <input type="hidden" name="_page" value="/grow/">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAEHD1tLftcrbDXIx" data-size="flexible"></div>
                 <button type="submit" class="btn-submit">Get my free check</button>
                 <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                <p class="notice">We use these details to prepare your check and reply to you, and won't add you to a mailing list. Form submissions are handled by Formspree. See our <a href="/privacy/">privacy policy</a>.</p>
+                <p class="notice">We use these details to prepare your check and reply to you, and won't add you to a mailing list. See our <a href="/privacy/">privacy policy</a>.</p>
             </form>
         </div>
     </div>
@@ -503,8 +505,6 @@
             email.focus();
             return;
         }
-        document.getElementById('cf-subject').value =
-            'Free Google profile check: ' + document.getElementById('cf-business').value.trim();
 
         var btn = form.querySelector('.btn-submit');
         btn.disabled = true;
@@ -515,9 +515,18 @@
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
         }).then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            try { sessionStorage.setItem('growLead', '1'); } catch (err) {}
-            location.href = '/grow/thanks/';
+            if (res.ok) {
+                try { sessionStorage.setItem('growLead', '1'); } catch (err) {}
+                location.href = '/grow/thanks/';
+                return;
+            }
+            // A problem the visitor can fix (such as the security check) comes back with a message.
+            return res.json().catch(function () { return {}; }).then(function (body) {
+                if (window.turnstile) turnstile.reset();
+                btn.disabled = false;
+                if (body && body.error && res.status < 500) status.textContent = body.error;
+                else throw new Error('HTTP ' + res.status);
+            });
         }).catch(function () {
             btn.disabled = false;
             status.innerHTML = 'Sorry, that didn’t send. Please try again, or email <a href="mailto:brad@fourfoxes.com.au">brad@fourfoxes.com.au</a>.';
@@ -552,5 +561,6 @@
 }
 </script>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
