@@ -123,6 +123,21 @@
         .hp { position: absolute; left: -9999px; top: -9999px; }
         .cf-turnstile { min-height: 65px; }
 
+        /* Text, call, email or the form: side by side, so people pick the one they like. */
+        .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.75rem; }
+        .contact-row a { flex: 0 0 auto; }
+        .contact-line { font-size: 14px; color: var(--text-mid); margin-top: 0.75rem; }
+        .contact-line a { color: var(--fox-text); }
+        .contact-alt { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1rem 0 1.1rem; margin-bottom: 1.5rem; }
+        .contact-alt p { font-size: 15px; color: var(--navy); font-weight: 500; }
+        .contact-alt .contact-row { margin-top: 0.6rem; }
+        .contact-alt .btn-secondary { min-height: 46px; padding: 10px 18px; font-size: 15px; }
+        @media (max-width: 640px) {
+            .contact-row .btn-primary { flex: 1 1 100%; }
+            .contact-row .btn-secondary { flex: 1 1 0; padding-left: 8px; padding-right: 8px; }
+            .contact-row .who { display: none; }
+        }
+
         .mobile-cta { display: none; }
         @media (max-width: 640px) {
             .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px 1rem calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); transition: transform 0.2s; }
@@ -256,6 +271,14 @@
             <div class="section-divider"></div>
             <h2>Ask about Referral Partners</h2>
             <p class="form-sub">Tell us about your business and we'll reply by email.</p>
+            <div class="contact-alt">
+                <p>Rather not fill in a form? Text, call or email Brad.</p>
+                <div class="contact-row">
+                    <a href="sms:+61499804031" class="btn-secondary" data-cta="enquire-sms">Text<span class="who">&nbsp;Brad</span></a>
+                    <a href="tel:+61499804031" class="btn-secondary" data-cta="enquire-call">Call<span class="who">&nbsp;Brad</span></a>
+                    <a href="mailto:grow@fourfoxes.com.au" class="btn-secondary" data-cta="enquire-email">Email<span class="who">&nbsp;Brad</span></a>
+                </div>
+            </div>
             <form class="check-form" id="checkForm" action="https://bnfgnglzswtrvzfqkgjh.functions.supabase.co/site-form" method="POST" novalidate>
                 <div class="form-row">
                     <div class="field">
@@ -301,7 +324,7 @@
             <a href="/grow/">Grow with Four Foxes</a>
             <a href="/aml/">AML for real estate</a>
             <a href="/privacy/">Privacy</a>
-            <a href="mailto:brad@fourfoxes.com.au" data-cta="email">brad@fourfoxes.com.au</a>
+            <a href="mailto:grow@fourfoxes.com.au" data-cta="email">grow@fourfoxes.com.au</a>
         </div>
     </div>
     <p class="footer-copy">Last updated 21 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
@@ -366,7 +389,7 @@
             });
         }).catch(function () {
             btn.disabled = false;
-            status.innerHTML = 'Sorry, that didn’t send. Please try again, or email <a href="mailto:brad@fourfoxes.com.au">brad@fourfoxes.com.au</a>.';
+            status.innerHTML = 'Sorry, that didn’t send. Please try again, or email <a href="mailto:grow@fourfoxes.com.au">grow@fourfoxes.com.au</a>.';
         });
     });
 
