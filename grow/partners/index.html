@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Partners for Perth businesses | Four Foxes</title>
+    <meta name="description" content="Four Foxes introduces Perth businesses whose customers need each other next. Introduction prices, terms and how featured partner fees are shared.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.fourfoxes.com.au/grow/partners/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap">
+    </noscript>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --navy: #0f1f38; --navy-mid: #1a3050;
+            --fox: #c8642a; --fox-text: #a14d1b; --fox-light: #fbefe7; --fox-mid: #f1cdb5;
+            --sand: #f5f2ec; --text: #1a1a2e; --text-mid: #4a5568; --text-light: #6b7280;
+            --white: #ffffff; --border: #e2ddd6;
+            --serif: 'DM Serif Display', Georgia, serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { font-family: var(--font-sans); color: var(--text); background: var(--white); line-height: 1.7; font-size: 16px; }
+        a { color: var(--fox-text); }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; }
+        .nav-container { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .nav-logo { font-family: var(--serif); font-size: 18px; color: var(--navy); text-decoration: none; letter-spacing: -0.01em; }
+        .nav-logo span { color: var(--fox-text); }
+        .nav-links { display: flex; align-items: center; gap: 1rem; }
+        .nav-link { color: var(--text-mid); text-decoration: none; font-size: 14px; min-height: 44px; display: flex; align-items: center; }
+        .nav-link:hover { color: var(--navy); }
+        .nav-cta { background: var(--navy); color: var(--white); padding: 9px 18px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+        @media (min-width: 641px) {
+            nav { padding: 0 2rem; height: 64px; }
+            .nav-container { flex-direction: row; justify-content: space-between; height: 100%; }
+            .nav-links { gap: 1.25rem; }
+        }
+
+        section { padding: 80px 2rem; }
+        .container { max-width: 720px; margin: 0 auto; }
+        .section-divider { width: 40px; height: 2px; background: var(--fox); margin-bottom: 1.5rem; }
+        .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fox-text); margin-bottom: 1rem; }
+        h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; color: var(--navy); }
+        h1 { font-size: clamp(36px, 6vw, 54px); line-height: 1.1; margin-bottom: 1.25rem; max-width: 640px; }
+        h2 { font-size: clamp(27px, 4vw, 38px); line-height: 1.2; margin-bottom: 1rem; }
+        h3 { font-size: 16px; font-weight: 600; color: var(--navy); }
+        .section-intro { font-size: 17px; color: var(--text-mid); max-width: 600px; margin-bottom: 2rem; line-height: 1.75; }
+
+        #hero { padding-top: 140px; padding-bottom: 72px; background: var(--sand); border-bottom: 1px solid var(--border); border-top: 4px solid var(--fox); }
+        .hero-sub { font-size: 18px; color: var(--text-mid); line-height: 1.7; max-width: 560px; }
+        .hero-tag { font-size: 15px; color: var(--navy); font-weight: 500; margin-top: 1.25rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.75rem; align-items: center; }
+
+        .btn-primary { background: var(--navy); color: var(--white); padding: 14px 26px; border-radius: 8px; text-decoration: none; font-size: 16px; font-weight: 500; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-primary:hover { background: var(--navy-mid); }
+        .btn-secondary { background: var(--white); color: var(--navy); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 16px; font-weight: 500; border: 1px solid var(--border); min-height: 52px; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-secondary:hover { background: var(--fox-light); }
+
+        #how { background: var(--white); }
+        .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 1.1rem; }
+        .steps li { counter-increment: step; position: relative; padding-left: 3rem; font-size: 17px; color: var(--navy); line-height: 1.5; min-height: 2rem; padding-top: 0.15rem; }
+        .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--fox); color: var(--white); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+        .steps li small { display: block; font-size: 14px; color: var(--text-mid); }
+
+        #monthly { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .sms-wrap { max-width: 340px; }
+        .sms-label { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); border: 1px dashed var(--text-light); border-radius: 4px; padding: 1px 8px; margin-bottom: 0.6rem; }
+        .sms { background: var(--white); border: 1px solid var(--border); border-radius: 18px 18px 18px 4px; padding: 0.9rem 1.1rem; font-size: 16px; color: var(--text); line-height: 1.5; box-shadow: 0 2px 10px rgba(15,31,56,0.06); }
+        .sms-from { font-size: 12px; color: var(--text-light); margin-top: 0.4rem; }
+        .small-note { font-size: 13px; color: var(--text-light); margin-top: 1rem; }
+
+        .tick-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: var(--text-mid); }
+        .tick-list li { position: relative; padding-left: 1.6rem; }
+        .tick-list li::before { content: '✓'; position: absolute; left: 0; color: var(--fox-text); font-weight: 700; }
+
+        .plan-card { border: 1px solid var(--border); border-top: 4px solid var(--fox); border-radius: 14px; padding: 1.75rem; background: var(--white); box-shadow: 0 2px 16px rgba(15,31,56,0.05); }
+        .price { font-family: var(--serif); color: var(--navy); line-height: 1.1; }
+        .price strong { font-size: 44px; font-weight: 400; }
+        .price span { font-family: var(--font-sans); font-size: 16px; color: var(--text-mid); }
+        .price-sub { font-size: 16px; color: var(--navy); margin: 0.5rem 0 1.25rem; }
+
+        #promise { background: var(--sand); border-top: 1px solid var(--border); }
+        .rule-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+        .rule-list li { border-left: 3px solid var(--fox); padding: 0.15rem 0 0.15rem 1rem; font-size: 16px; color: var(--text-mid); }
+        .rule-list strong { color: var(--navy); display: block; }
+        .sources { font-size: 12px; color: var(--text-light); margin-top: 1.5rem; line-height: 1.6; }
+
+        #about { background-color: var(--navy); }
+        #about h2 { color: var(--white); }
+        #about .eyebrow { color: var(--fox-mid); }
+        #about .section-divider { background: var(--fox-mid); }
+        .about-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2rem; background: rgba(255,255,255,0.05); }
+        .about-card p { font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.8; }
+        .about-card a { color: var(--fox-mid); }
+        .about-sig { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: rgba(255,255,255,0.55); }
+        .about-sig strong { display: block; color: var(--white); font-weight: 500; font-size: 15px; }
+
+        .faq details { border-bottom: 1px solid var(--border); }
+        .faq summary { cursor: pointer; list-style: none; padding: 1rem 2rem 1rem 0; font-weight: 600; color: var(--navy); position: relative; min-height: 44px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.85rem; font-size: 22px; color: var(--fox-text); font-weight: 400; }
+        .faq details[open] summary::after { content: '−'; }
+        .faq details p { padding: 0 0 1.1rem; font-size: 15px; color: var(--text-mid); }
+
+        #check { background: var(--sand); border-top: 1px solid var(--border); }
+        .form-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; box-shadow: 0 2px 16px rgba(15,31,56,0.07); }
+        .form-sub { font-size: 16px; color: var(--text-mid); margin-bottom: 1.75rem; }
+        .check-form { display: flex; flex-direction: column; gap: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .field label { display: block; font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+        .field .opt { font-weight: 400; color: var(--text-light); }
+        .field input { width: 100%; padding: 13px 15px; border-radius: 8px; border: 1px solid var(--border); background: var(--sand); color: var(--text); font-family: var(--font-sans); font-size: 16px; min-height: 48px; outline: none; }
+        .field input:focus { border-color: var(--fox); background: var(--white); }
+        .btn-submit { background: var(--navy); color: var(--white); border: none; padding: 16px 28px; border-radius: 8px; font-family: var(--font-sans); font-size: 16px; font-weight: 500; cursor: pointer; width: 100%; min-height: 54px; margin-top: 6px; }
+        .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+        .form-status { font-size: 14px; color: #b42318; min-height: 1em; }
+        .notice { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+        .hp { position: absolute; left: -9999px; top: -9999px; }
+        .cf-turnstile { min-height: 65px; }
+
+        .mobile-cta { display: none; }
+        @media (max-width: 640px) {
+            .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px 1rem calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); transition: transform 0.2s; }
+            .mobile-cta.hidden { transform: translateY(110%); }
+            .mobile-cta a { flex: 1; }
+            body { padding-bottom: 76px; }
+        }
+
+        footer { background: var(--navy); padding: 2.5rem 2rem; }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; flex-wrap: wrap; gap: 1rem; }
+        .footer-logo { font-family: var(--serif); font-size: 16px; color: rgba(255,255,255,0.7); text-decoration: none; }
+        .footer-logo span { color: var(--fox-mid); }
+        .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .footer-links a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+        .footer-copy { font-size: 12px; color: rgba(255,255,255,0.45); margin: 1.5rem auto 0; max-width: 720px; text-align: center; }
+
+        @media (max-width: 640px) {
+            section { padding: 56px 1.25rem; }
+            #hero { padding-top: 116px; padding-bottom: 56px; }
+            .hero-sub { font-size: 17px; }
+            .actions .btn-primary, .actions .btn-secondary { flex: 1 1 100%; }
+            .form-row { grid-template-columns: 1fr; }
+            .form-card { padding: 1.75rem 1.25rem; }
+            .about-card { padding: 1.5rem; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .footer-links { justify-content: center; }
+        }
+
+        #referrals { padding-top: 130px; background: var(--sand); border-top: 4px solid var(--fox); border-bottom: 1px solid var(--border); }
+        .plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .addon { border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.3rem; background: var(--white); display: flex; flex-direction: column; gap: 0.4rem; }
+        .addon-list { list-style: none; font-size: 15px; color: var(--text-mid); display: flex; flex-direction: column; gap: 4px; }
+        .addon-list li { position: relative; padding-left: 1rem; line-height: 1.5; }
+        .addon-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--fox); }
+        .addon > a { margin-top: auto; font-size: 14px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+        .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .plan-head h3 { font-size: 18px; }
+        .tier-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0.25rem 0; }
+        .tier-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-light); padding: 4px 6px 4px 0; border-bottom: 1px solid var(--border); }
+        .tier-table td { padding: 5px 6px 5px 0; color: var(--navy); border-bottom: 1px solid var(--border); }
+        .tier-table td:last-child, .tier-table th:last-child { text-align: right; padding-right: 0; }
+        #referrals .plan-card { margin-top: 1.5rem; }
+        #referrals .plan-card p { font-size: 15px; color: var(--text-mid); margin-top: 1rem; }
+        .disclosure { font-size: 16px; color: var(--text); margin-top: 1.5rem; }
+        @media (max-width: 640px) { #referrals { padding-top: 116px; } .plan-cols { grid-template-columns: 1fr; } }
+    </style>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTELW1SDRV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZTELW1SDRV');
+</script>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="/grow/" class="nav-logo"><span>Grow</span> with Four Foxes</a>
+        <div class="nav-links">
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#enquire" class="nav-cta" data-cta="nav">Enquire</a>
+        </div>
+    </div>
+</nav>
+
+<section id="referrals">
+    <div class="container">
+        <div class="eyebrow">Referral Partners</div>
+        <div class="section-divider"></div>
+        <h1>Get introduced to businesses whose customers need you next</h1>
+        <p class="section-intro">When a pool is finished, the owner often needs paving, fencing and landscaping. We connect local businesses at that handover point, so one job can lead to the next.</p>
+
+        <div class="plan-cols">
+            <div class="addon">
+                <h3>Want more work?</h3>
+                <ul class="addon-list">
+                    <li>We introduce you to businesses that serve your customers first</li>
+                    <li>Become their featured partner: one per trade for each referring business</li>
+                    <li>Enquiries come through a QR code and quote form, so you can see where they came from</li>
+                    <li>You agree to respond within 24 hours and quote within 7 days</li>
+                </ul>
+                <a href="#enquire" data-cta="referrals-receive">Ask about getting referrals →</a>
+            </div>
+            <div class="addon">
+                <h3>Already have the customers?</h3>
+                <ul class="addon-list">
+                    <li>Receive 50% of the monthly fee each featured partner pays</li>
+                    <li>Get a branded handover pamphlet for your customers</li>
+                    <li>Say no to any partner you don't want</li>
+                    <li>No cost to join as a referrer. You need a valid ABN</li>
+                </ul>
+                <a href="#enquire" data-cta="referrals-refer">Ask about referring customers →</a>
+            </div>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-head">
+                <h3>What it costs to receive referrals</h3>
+            </div>
+            <table class="tier-table">
+                <thead><tr><th>Option</th><th>Price</th></tr></thead>
+                <tbody>
+                    <tr><td>1 introduction</td><td>$299</td></tr>
+                    <tr><td>3 introductions</td><td>$799</td></tr>
+                    <tr><td>Monthly featured partner fee</td><td>Quoted for each partnership</td></tr>
+                </tbody>
+            </table>
+            <p>Introductions are a one‑off fee. If we don't deliver one within 90 days, we refund it. The monthly fee is based on estimated enquiries and typical job value, and we show you the working. Estimates are not a promise of leads or sales. Featured partnerships run for 3 months and renew automatically. We remind you before each renewal and you can cancel by email. We're not currently registered for GST, so prices are as displayed.</p>
+        </div>
+
+        <p class="disclosure">Featured partners pay to be listed, and referring businesses receive a share of that fee. We tell customers this on the pamphlet, the enquiry page and the quote form. We make introductions only. We don't quote, perform or supervise the work.</p>
+    </div>
+</section>
+
+<section id="faq">
+    <div class="container faq">
+        <div class="eyebrow">FAQ</div>
+        <div class="section-divider"></div>
+        <h2>How do Referral Partners work?</h2>
+        <p style="font-size:16px;color:var(--text-mid)">We introduce businesses whose customers often need each other. The business receiving work pays an introduction fee, then a monthly fee to be the featured partner. The business referring customers receives half of that monthly fee. Customers are told these are paid placements and are free to choose anyone.</p>
+    </div>
+</section>
+
+<section id="check">
+    <div class="container">
+        <div class="form-card" id="enquire">
+            <div class="eyebrow">Enquire</div>
+            <div class="section-divider"></div>
+            <h2>Ask about Referral Partners</h2>
+            <p class="form-sub">Tell us about your business and we'll reply by email.</p>
+            <form class="check-form" id="checkForm" action="https://bnfgnglzswtrvzfqkgjh.functions.supabase.co/site-form" method="POST" novalidate>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="cf-business">Business name</label>
+                        <input id="cf-business" name="business" type="text" autocomplete="organization" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-suburb">Suburb</label>
+                        <input id="cf-suburb" name="suburb" type="text" autocomplete="address-level2" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="cf-name">Your name</label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-mobile">Mobile <span class="opt">(optional)</span></label>
+                        <input id="cf-mobile" name="mobile" type="tel" autocomplete="tel">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="cf-email">Email</label>
+                    <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="form" value="grow">
+                <input type="hidden" name="goal" value="Referral partners">
+                <input type="hidden" name="_page" value="/grow/partners/">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAEHD1tLftcrbDXIx" data-size="flexible"></div>
+                <button type="submit" class="btn-submit">Send my enquiry</button>
+                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                <p class="notice">We use these details to reply to your enquiry, and won't add you to a mailing list. See our <a href="/privacy/">privacy policy</a>.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <a href="/" class="footer-logo">Four Foxes <span>Consulting</span></a>
+        <div class="footer-links">
+            <a href="/grow/">Grow with Four Foxes</a>
+            <a href="/aml/">AML for real estate</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="mailto:brad@fourfoxes.com.au" data-cta="email">brad@fourfoxes.com.au</a>
+        </div>
+    </div>
+    <p class="footer-copy">Last updated 21 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
+</footer>
+
+<script>
+(function () {
+    function track(name, params) { if (typeof gtag === 'function') gtag('event', name, params || {}); }
+    var form = document.getElementById('checkForm');
+    var status = document.getElementById('formStatus');
+
+    document.querySelectorAll('[data-cta]').forEach(function (el) {
+        el.addEventListener('click', function () { track('cta_click', { cta: el.getAttribute('data-cta') }); });
+    });
+
+    var started = false;
+    form.addEventListener('focusin', function () {
+        if (started) return;
+        started = true;
+        track('form_start', { form: 'grow_referrals' });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
+        var email = document.getElementById('cf-email');
+        if (missing.length) {
+            status.textContent = 'Please fill in your business name, suburb, name and email.';
+            missing[0].focus();
+            return;
+        }
+        if (!email.checkValidity()) {
+            status.textContent = 'Please check your email address.';
+            email.focus();
+            return;
+        }
+        var btn = form.querySelector('.btn-submit');
+        btn.disabled = true;
+        status.textContent = 'Sending…';
+
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+            if (res.ok) {
+                // No redirect: the /grow/thanks/ page is written for the free check, not an enquiry.
+                track('generate_lead', { lead_source: 'grow_referrals', page_location: location.href });
+                var done = document.createElement('p');
+                done.className = 'form-sub';
+                done.setAttribute('role', 'status');
+                done.textContent = 'Thanks, we have your enquiry. Brad will reply by email.';
+                form.replaceWith(done);
+                return;
+            }
+            // A problem the visitor can fix (such as the security check) comes back with a message.
+            return res.json().catch(function () { return {}; }).then(function (body) {
+                if (window.turnstile) turnstile.reset();
+                btn.disabled = false;
+                if (body && body.error && res.status < 500) status.textContent = body.error;
+                else throw new Error('HTTP ' + res.status);
+            });
+        }).catch(function () {
+            btn.disabled = false;
+            status.innerHTML = 'Sorry, that didn’t send. Please try again, or email <a href="mailto:brad@fourfoxes.com.au">brad@fourfoxes.com.au</a>.';
+        });
+    });
+
+})();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>
