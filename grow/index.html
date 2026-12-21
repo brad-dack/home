@@ -114,6 +114,12 @@
         .addon-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--fox); }
         .addon > a { margin-top: auto; font-size: 14px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
 
+        #referrals { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        #referrals .addon { background: var(--white); }
+        #referrals .plan-card { margin-top: 1.5rem; }
+        #referrals .plan-card p { font-size: 15px; color: var(--text-mid); margin-top: 1rem; }
+        .disclosure { font-size: 16px; color: var(--text); margin-top: 1.5rem; }
+
         #rules { background: var(--white); }
         .rule-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
         .rule-list li { border-left: 3px solid var(--fox); padding: 0.15rem 0 0.15rem 1rem; font-size: 15px; color: var(--text-mid); }
@@ -206,7 +212,7 @@
 
 <nav>
     <div class="nav-container">
-        <a href="/" class="nav-logo">Four Foxes <span>Grow</span></a>
+        <a href="/" class="nav-logo"><span>Grow</span> with Four Foxes</a>
         <div class="nav-links">
             <a href="#how" class="nav-link">How it works</a>
             <a href="#pricing" class="nav-link">Pricing</a>
@@ -272,13 +278,13 @@
     </div>
 </section>
 
-<!-- PRICES START: every Grow price lives in this section (source: the "GBP pricing model" Sheet, Tiers and Scenarios tabs). Prices are ex GST. -->
+<!-- PRICES START: every Grow price lives in #pricing and #referrals below (#pricing source: the "GBP pricing model" Sheet, Tiers and Scenarios tabs). Prices are ex GST. -->
 <section id="pricing">
     <div class="container">
         <div class="eyebrow">What's included</div>
         <div class="section-divider"></div>
         <h2>What does Google Business Profile management include, and what does it cost?</h2>
-        <p class="section-intro">One monthly plan covers your profile and your reviews. Add the extras only if you need them. All prices are ex GST, with no lock‑in contract.</p>
+        <p class="section-intro">One monthly plan covers your profile and your reviews. Add the extras only if you need them. All prices are ex GST. The profile plan has no lock‑in contract.</p>
 
         <div class="plan-card">
             <div class="plan-head">
@@ -303,7 +309,7 @@
                 <div>
                     <h4>Every month</h4>
                     <ul class="tick-list">
-                        <li>Review requests texted to your customers</li>
+                        <li>Review requests texted to your customers: connect your job software, or add a customer in 10 seconds after each job</li>
                         <li>4 posts on your Google profile</li>
                         <li>New photos</li>
                         <li>Replies to your Google reviews</li>
@@ -361,6 +367,55 @@
         </div>
     </div>
 </section>
+
+<section id="referrals">
+    <div class="container">
+        <div class="eyebrow">Referral Partners</div>
+        <div class="section-divider"></div>
+        <h2>Get introduced to businesses whose customers need you next</h2>
+        <p class="section-intro">When a pool is finished, the owner often needs paving, fencing and landscaping. We connect local businesses at that handover point, so one job can lead to the next.</p>
+
+        <div class="plan-cols">
+            <div class="addon">
+                <h3>Want more work?</h3>
+                <ul class="addon-list">
+                    <li>We introduce you to businesses that serve your customers first</li>
+                    <li>Become their featured partner: one per trade for each referring business</li>
+                    <li>Enquiries come through a QR code and quote form, so you can see where they came from</li>
+                    <li>You agree to respond within 24 hours and quote within 7 days</li>
+                </ul>
+                <a href="#check" data-cta="referrals-receive" data-goal="Referral partners">Ask about getting referrals →</a>
+            </div>
+            <div class="addon">
+                <h3>Already have the customers?</h3>
+                <ul class="addon-list">
+                    <li>Receive 50% of the monthly fee each featured partner pays</li>
+                    <li>Get a branded handover pamphlet for your customers</li>
+                    <li>Say no to any partner you don't want</li>
+                    <li>No cost to join as a referrer. You need a valid ABN</li>
+                </ul>
+                <a href="#check" data-cta="referrals-refer" data-goal="Referral partners">Ask about referring customers →</a>
+            </div>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-head">
+                <h3>What it costs to receive referrals</h3>
+            </div>
+            <table class="tier-table">
+                <thead><tr><th>Option</th><th>Price</th></tr></thead>
+                <tbody>
+                    <tr><td>1 introduction</td><td>$299</td></tr>
+                    <tr><td>3 introductions</td><td>$799</td></tr>
+                    <tr><td>Monthly featured partner fee</td><td>Quoted for each partnership</td></tr>
+                </tbody>
+            </table>
+            <p>Introductions are a one‑off fee. If we don't deliver one within 90 days, we refund it. The monthly fee is based on estimated enquiries and typical job value, and we show you the working. Estimates are not a promise of leads or sales. Featured partnerships run for 3 months and renew automatically. We remind you before each renewal and you can cancel by email. Prices are ex GST.</p>
+        </div>
+
+        <p class="disclosure">Featured partners pay to be listed, and referring businesses receive a share of that fee. We tell customers this on the pamphlet, the enquiry page and the quote form. We make introductions only. We don't quote, perform or supervise the work.</p>
+    </div>
+</section>
 <!-- PRICES END -->
 
 <section id="rules">
@@ -413,7 +468,7 @@
         <h2>Common questions</h2>
         <details>
             <summary>Is there a lock‑in contract?</summary>
-            <p>No. The plan is month to month. You can stop with notice before your next month starts, and your Google profile stays yours.</p>
+            <p>Not for the Reviews + Profile plan. It is month to month, you can stop with notice before your next month starts, and your Google profile stays yours. Referral partnerships run in 3‑month terms, with a reminder before each renewal.</p>
         </details>
         <details>
             <summary>What access do you need from me?</summary>
@@ -432,6 +487,10 @@
             <p>How many people saw your profile, how many called, asked for directions or visited your website, how many new reviews came in, your rating, where you rank on the map, and what we did that month.</p>
         </details>
         <details>
+            <summary>How do Referral Partners work?</summary>
+            <p>We introduce businesses whose customers often need each other. The business receiving work pays an introduction fee, then a monthly fee to be the featured partner. The business referring customers receives half of that monthly fee. Customers are told these are paid placements and are free to choose anyone.</p>
+        </details>
+        <details>
             <summary>Do your prices include GST?</summary>
             <p>No. All prices on this page are ex GST. GST is added on the invoice.</p>
         </details>
@@ -444,7 +503,7 @@
             <div class="eyebrow">Free Google profile check</div>
             <div class="section-divider"></div>
             <h2>See how your profile compares with the top 3 near you.</h2>
-            <p class="form-sub">Free, no obligation. You'll get a short report by email within 2 business days.</p>
+            <p class="form-sub">Free, no obligation. You'll get a short report by email within 2 business days. Asking about Referral Partners? Choose it below and we'll reply by email.</p>
             <form class="check-form" id="checkForm" action="https://bnfgnglzswtrvzfqkgjh.functions.supabase.co/site-form" method="POST" novalidate>
                 <div class="form-row">
                     <div class="field">
@@ -481,6 +540,7 @@
                         <label class="choice"><input type="radio" name="goal" value="Show up on Maps"> Show up on Maps</label>
                         <label class="choice"><input type="radio" name="goal" value="Fewer missed calls"> Fewer missed calls</label>
                         <label class="choice"><input type="radio" name="goal" value="Not sure" checked> Not sure</label>
+                        <label class="choice"><input type="radio" name="goal" value="Referral partners"> Referral partners</label>
                     </div>
                 </fieldset>
                 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
