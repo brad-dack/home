@@ -101,7 +101,18 @@
         .addon { border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.3rem; background: var(--sand); display: flex; flex-direction: column; gap: 0.4rem; }
         .addon p { font-size: 14px; color: var(--text-mid); line-height: 1.55; }
         .addon .addon-price { font-family: var(--serif); font-size: 20px; color: var(--navy); }
-        .addon a { margin-top: auto; font-size: 14px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+        .plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .plan-cols h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 0.6rem; }
+        .plan-cols .tick-list { font-size: 14px; }
+        .tier-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0.25rem 0; }
+        .tier-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-light); padding: 4px 6px 4px 0; border-bottom: 1px solid var(--border); }
+        .tier-table td { padding: 5px 6px 5px 0; color: var(--navy); border-bottom: 1px solid var(--border); }
+        .tier-table td:last-child, .tier-table th:last-child { text-align: right; padding-right: 0; }
+        .addon .addon-small { font-size: 13px; color: var(--text-light); }
+        .addon-list { list-style: none; font-size: 13.5px; color: var(--text-mid); display: flex; flex-direction: column; gap: 4px; }
+        .addon-list li { position: relative; padding-left: 1rem; line-height: 1.5; }
+        .addon-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--fox); }
+        .addon > a { margin-top: auto; font-size: 14px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
 
         #rules { background: var(--white); }
         .rule-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
@@ -173,7 +184,7 @@
         @media (max-width: 640px) {
             section { padding: 64px 1.25rem; }
             #hero { padding-top: 120px; }
-            .problem-grid, .addon-grid, .form-row, .choices { grid-template-columns: 1fr; }
+            .problem-grid, .addon-grid, .plan-cols, .form-row, .choices { grid-template-columns: 1fr; }
             .check-points ul { columns: 1; }
             .form-card { padding: 1.75rem 1.25rem; }
             .about-card { padding: 1.5rem; }
@@ -240,8 +251,8 @@
         <p class="section-intro">You tell us your business and suburb. We compare your Google Business Profile with the top 3 businesses on the map near you and email you a short report within 2 business days. If it makes sense to work together, it goes like this:</p>
         <ol class="steps">
             <li><strong>Free check</strong>We compare your profile with the top 3 near you and show you where the gaps are.</li>
-            <li><strong>Setup</strong>We fix your profile (categories, services, hours, photos, website link) and set up review requests by text.</li>
-            <li><strong>Every month</strong>New posts and photos, replies to your reviews, and a short report on calls, views and reviews.</li>
+            <li><strong>Setup</strong>We fix your profile (categories, services, hours, photos, website link), fix your details on the main directories and set up review requests by text.</li>
+            <li><strong>Every month</strong>4 posts and new photos, replies to your reviews, a ranking check and a short report on views, calls and reviews.</li>
         </ol>
         <div class="check-points">
             <h3>What the free check compares</h3>
@@ -261,7 +272,7 @@
     </div>
 </section>
 
-<!-- PRICES START: every Grow price lives in this section. Prices are ex GST and still being tested. -->
+<!-- PRICES START: every Grow price lives in this section (source: the "GBP pricing model" Sheet, Tiers and Scenarios tabs). Prices are ex GST. -->
 <section id="pricing">
     <div class="container">
         <div class="eyebrow">What's included</div>
@@ -272,16 +283,38 @@
         <div class="plan-card">
             <div class="plan-head">
                 <h3>Reviews + Profile plan</h3>
-                <div class="price"><strong>$299</strong> <span>a month, plus $499 setup</span></div>
+                <div class="price"><strong>$250</strong> <span>a month, plus $250 setup</span></div>
             </div>
-            <ul class="tick-list">
-                <li>Review requests sent by text to your customers, at the right moment</li>
-                <li>Profile clean‑up: categories, services, hours, description and website link</li>
-                <li>A new post on your profile every month</li>
-                <li>New photos added to your profile</li>
-                <li>Replies to your Google reviews</li>
-                <li>A short monthly report: views, calls, direction requests and reviews</li>
-            </ul>
+            <div class="plan-cols">
+                <div>
+                    <h4>At setup</h4>
+                    <ul class="tick-list">
+                        <li>Onboarding call: your goals, access and customer list</li>
+                        <li>Your profile checked against the top 3 near you</li>
+                        <li>Categories, services and products fixed</li>
+                        <li>Description, hours and attributes rewritten</li>
+                        <li>Photos uploaded and captioned</li>
+                        <li>Your own review link, short link and QR code</li>
+                        <li>Review request texts set up, with wording you approve and an opt‑out</li>
+                        <li>Business name, address and phone fixed on the main directories</li>
+                        <li>A starting report: map ranking, reviews and calls</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Every month</h4>
+                    <ul class="tick-list">
+                        <li>Review requests texted to your customers</li>
+                        <li>4 posts on your Google profile</li>
+                        <li>New photos</li>
+                        <li>Replies to your Google reviews</li>
+                        <li>Checks for unwanted edits to your profile</li>
+                        <li>A check that review requests are going out, and a nudge if they're not</li>
+                        <li>Your map ranking checked</li>
+                        <li>A short report: views, calls, direction requests, reviews and ranking</li>
+                        <li>A quick check‑in</li>
+                    </ul>
+                </div>
+            </div>
             <p class="price-note">From prices, ex GST. Month to month: no lock‑in contract.</p>
         </div>
 
@@ -290,19 +323,36 @@
             <div class="addon">
                 <h3>Missed‑call text‑back</h3>
                 <div class="addon-price">From $39 a month</div>
-                <p>Can't pick up? The caller gets a text straight away, so they don't ring the next business. $39 / $49 / $69 for 50 / 100 / 200 missed calls a month.</p>
+                <p>Can't pick up? The caller gets a text straight away, so they don't ring the next business. You get an email summary of every missed call. No setup fee.</p>
+                <table class="tier-table">
+                    <thead><tr><th>Plan</th><th>Missed calls</th><th>Price</th></tr></thead>
+                    <tbody>
+                        <tr><td>Starter</td><td>50</td><td>$39</td></tr>
+                        <tr><td>Standard</td><td>100</td><td>$49</td></tr>
+                        <tr><td>Busy</td><td>200</td><td>$69</td></tr>
+                    </tbody>
+                </table>
+                <p class="addon-small">Go over and callers still get their text. We let you know at 80% and 100% so you can move up a plan.</p>
                 <a href="#check" data-cta="addon-missed-call" data-goal="Fewer missed calls">Ask about missed‑call text‑back →</a>
             </div>
             <div class="addon">
                 <h3>Simple website</h3>
-                <div class="addon-price">From $49 a month</div>
-                <p>A simple, fast site that backs up your Google profile. Hosting and small edits included. $499 setup.</p>
+                <div class="addon-price">$50 a month</div>
+                <p>A simple, fast site that backs up your Google profile, plus $400 setup.</p>
+                <ul class="addon-list">
+                    <li>Built from our template with your services, photos and logo</li>
+                    <li>Page copy written for you</li>
+                    <li>Domain, hosting, enquiry form, Google Analytics and Search Console set up</li>
+                    <li>Checked on mobile and for speed before launch</li>
+                    <li>Linked from your Google profile</li>
+                    <li>Small edits each month, and we watch that the site and form keep working</li>
+                </ul>
                 <a href="#check" data-cta="addon-website" data-goal="Show up on Maps">Ask about a website →</a>
             </div>
             <div class="addon">
                 <h3>Local Boards ad spot</h3>
                 <div class="addon-price">$599 a year</div>
-                <p>A spot for your business on <a href="https://localboards.com.au/" rel="noopener">Local Boards</a>, our local business noticeboards.</p>
+                <p>One of six ad spots on a <a href="https://localboards.com.au/" rel="noopener">Local Boards</a> noticeboard in a local venue. We design your ad tile. Paid up front for the year.</p>
                 <a href="#check" data-cta="addon-local-boards" data-goal="Not sure">Ask about an ad spot →</a>
             </div>
         </div>
@@ -379,7 +429,7 @@
         </details>
         <details>
             <summary>What does the monthly report show?</summary>
-            <p>How many people saw your profile, how many called, asked for directions or visited your website, how many new reviews came in and your rating, plus what we did that month.</p>
+            <p>How many people saw your profile, how many called, asked for directions or visited your website, how many new reviews came in, your rating, where you rank on the map, and what we did that month.</p>
         </details>
         <details>
             <summary>Do your prices include GST?</summary>
@@ -460,7 +510,7 @@
             <a href="mailto:brad@fourfoxes.com.au" data-cta="email">brad@fourfoxes.com.au</a>
         </div>
     </div>
-    <p class="footer-copy">Last updated 12 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
+    <p class="footer-copy">Last updated 21 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
 </footer>
 
 <script>

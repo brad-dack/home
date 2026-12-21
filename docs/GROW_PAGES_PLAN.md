@@ -25,12 +25,15 @@ the **free Google profile check**. Everything else on the page supports that.
 
 ## What's being sold
 
+Source: the "GBP pricing model" Sheet (claude.ai/artifact/72zdrJupVczVwQHe7rgRUU), Tiers and
+Scenarios tabs, read 21 Dec 2026. The page's setup and monthly lists come from its task list.
+
 | Product | Price (ex GST, from the pricing model) | Notes |
 | --- | --- | --- |
-| Reviews + Profile (core plan) | $499 setup, $299 a month | Review requests by SMS, profile clean-up, monthly posts, photos, review replies, monthly report |
-| Website add-on | $499 setup, $49 a month | Simple site on the template, hosting, small edits |
-| Missed-call text-back add-on | $39 / $49 / $69 a month | 50 / 100 / 200 missed calls, cap alerts with upgrade link |
-| Local Boards ad spot | $599 a year | Links out to localboards.com.au |
+| Reviews + Profile (core plan) | $250 setup, $250 a month | Review requests by SMS, profile clean-up, directory fixes, 4 posts a month, photos, review replies, rank check, monthly report |
+| Website add-on | $400 setup, $50 a month | Simple site on the template, copy, hosting, forms and tracking, small edits |
+| Missed-call text-back add-on | $39 / $49 / $69 a month, no setup | 50 / 100 / 200 missed calls, email summary to client, alerts at 80% and 100% with upgrade link |
+| Local Boards ad spot | $599 a year, up front | One of 6 spots on a board; ad tile designed for them |
 
 Prices are still being tested. Show them as "from" prices, say "ex GST" (or decide GST first),
 and keep them in one place on the page so they're easy to change.
