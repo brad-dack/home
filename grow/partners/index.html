@@ -65,7 +65,8 @@
         .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 1.1rem; }
         .steps li { counter-increment: step; position: relative; padding-left: 3rem; font-size: 17px; color: var(--navy); line-height: 1.5; min-height: 2rem; padding-top: 0.15rem; }
         .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--fox); color: var(--white); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-        .steps li small { display: block; font-size: 14px; color: var(--text-mid); }
+        .steps li strong { font-weight: 600; }
+        .steps li small { display: block; font-size: 15px; color: var(--text-mid); }
 
         #monthly { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
         .sms-wrap { max-width: 340px; }
@@ -179,9 +180,12 @@
         .tier-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-light); padding: 4px 6px 4px 0; border-bottom: 1px solid var(--border); }
         .tier-table td { padding: 5px 6px 5px 0; color: var(--navy); border-bottom: 1px solid var(--border); }
         .tier-table td:last-child, .tier-table th:last-child { text-align: right; padding-right: 0; }
-        #referrals .plan-card { margin-top: 1.5rem; }
-        #referrals .plan-card p { font-size: 15px; color: var(--text-mid); margin-top: 1rem; }
-        .disclosure { font-size: 16px; color: var(--text); margin-top: 1.5rem; }
+        #sides { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .addon p { font-size: 15px; font-weight: 500; color: var(--fox-text); }
+        .plan-card .tier-table { font-size: 16px; margin: 0 0 1.25rem; }
+        .plan-card .tier-table td { padding: 10px 8px 10px 0; }
+        .plan-card .tick-list { font-size: 15px; }
+        .plan-card .tick-list strong { color: var(--navy); font-weight: 600; }
         @media (max-width: 640px) { #referrals { padding-top: 116px; } .plan-cols { grid-template-columns: 1fr; } }
     </style>
     <!-- Google tag (gtag.js) -->
@@ -200,7 +204,8 @@
     <div class="nav-container">
         <a href="/grow/" class="nav-logo"><span>Grow</span> with Four Foxes</a>
         <div class="nav-links">
-            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#how" class="nav-link">How it works</a>
+            <a href="#price" class="nav-link">Price</a>
             <a href="#enquire" class="nav-cta" data-cta="nav">Enquire</a>
         </div>
     </div>
@@ -210,57 +215,75 @@
     <div class="container">
         <div class="eyebrow">Referral Partners</div>
         <div class="section-divider"></div>
-        <h1>Get introduced to businesses whose customers need you next</h1>
-        <p class="section-intro">When a pool is finished, the owner often needs paving, fencing and landscaping. We connect local businesses at that handover point, so one job can lead to the next.</p>
-
-        <div class="plan-cols">
-            <div class="addon">
-                <h3>Want more work?</h3>
-                <ul class="addon-list">
-                    <li>We introduce you to businesses that serve your customers first</li>
-                    <li>Become their featured partner: one per trade for each referring business</li>
-                    <li>Enquiries come through a QR code and quote form, so you can see where they came from</li>
-                    <li>You agree to respond within 24 hours and quote within 7 days</li>
-                </ul>
-                <a href="#enquire" data-cta="referrals-receive">Ask about getting referrals →</a>
-            </div>
-            <div class="addon">
-                <h3>Already have the customers?</h3>
-                <ul class="addon-list">
-                    <li>Receive 50% of the monthly fee each featured partner pays</li>
-                    <li>Get a branded handover pamphlet for your customers</li>
-                    <li>Say no to any partner you don't want</li>
-                    <li>No cost to join as a referrer. You need a valid ABN</li>
-                </ul>
-                <a href="#enquire" data-cta="referrals-refer">Ask about referring customers →</a>
-            </div>
-        </div>
-
-        <div class="plan-card">
-            <div class="plan-head">
-                <h3>What it costs to receive referrals</h3>
-            </div>
-            <table class="tier-table">
-                <thead><tr><th>Option</th><th>Price</th></tr></thead>
-                <tbody>
-                    <tr><td>1 introduction</td><td>$299</td></tr>
-                    <tr><td>3 introductions</td><td>$799</td></tr>
-                    <tr><td>Monthly featured partner fee</td><td>Quoted for each partnership</td></tr>
-                </tbody>
-            </table>
-            <p>Introductions are a one‑off fee. If we don't deliver one within 90 days, we refund it. The monthly fee is based on estimated enquiries and typical job value, and we show you the working. Estimates are not a promise of leads or sales. Featured partnerships run for 3 months and renew automatically. We remind you before each renewal and you can cancel by email. We're not currently registered for GST, so prices are as displayed.</p>
-        </div>
-
-        <p class="disclosure">Featured partners pay to be listed, and referring businesses receive a share of that fee. We tell customers this on the pamphlet, the enquiry page and the quote form. We make introductions only. We don't quote, perform or supervise the work.</p>
+        <h1>Local businesses sending each other work</h1>
+        <p class="hero-sub">Someone who's just had a pool built often needs paving next. We connect the pool builder with a local paver, so the paver gets more work and the pool builder gets paid for passing it on.</p>
     </div>
 </section>
 
-<section id="faq">
-    <div class="container faq">
-        <div class="eyebrow">FAQ</div>
+<section id="how">
+    <div class="container">
         <div class="section-divider"></div>
-        <h2>How do Referral Partners work?</h2>
-        <p style="font-size:16px;color:var(--text-mid)">We introduce businesses whose customers often need each other. The business receiving work pays an introduction fee, then a monthly fee to be the featured partner. The business referring customers receives half of that monthly fee. Customers are told these are paid placements and are free to choose anyone.</p>
+        <h2>How it works</h2>
+        <p class="section-intro">Here's how it goes for a pool builder and a paver.</p>
+        <ol class="steps">
+            <li><strong>We introduce them.</strong><small>If they both want to go ahead, the paver becomes the only paver the pool builder recommends through us.</small></li>
+            <li><strong>The pool builder hands out a pamphlet.</strong><small>Each customer gets one when their pool is finished. It has a QR code for the paver.</small></li>
+            <li><strong>The customer scans it and asks for a quote.</strong><small>The paver replies within 24 hours and quotes within 7 days.</small></li>
+            <li><strong>The paver pays a monthly fee, and the pool builder gets half.</strong><small>We tell customers it's a paid listing, and they can choose anyone they like.</small></li>
+        </ol>
+    </div>
+</section>
+
+<section id="sides">
+    <div class="container">
+        <div class="section-divider"></div>
+        <h2>Which one are you?</h2>
+        <div class="plan-cols">
+            <div class="addon">
+                <h3>I want more work</h3>
+                <p>Like the paver. You pay us.</p>
+                <ul class="addon-list">
+                    <li>We introduce you to a business that can send you customers</li>
+                    <li>You're the only one from your trade they recommend through us</li>
+                    <li>You can see which enquiries came from them</li>
+                </ul>
+                <a href="#enquire" data-cta="referrals-receive">Ask about getting work →</a>
+            </div>
+            <div class="addon">
+                <h3>I have customers to send</h3>
+                <p>Like the pool builder. You get paid.</p>
+                <ul class="addon-list">
+                    <li>You get half the monthly fee each partner pays</li>
+                    <li>We give you pamphlets with your branding</li>
+                    <li>You can say no to any business you don't want</li>
+                    <li>It's free to join. You just need an ABN</li>
+                </ul>
+                <a href="#enquire" data-cta="referrals-refer">Ask about sending customers →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="price">
+    <div class="container">
+        <div class="section-divider"></div>
+        <h2>What it costs if you want more work</h2>
+        <div class="plan-card">
+            <table class="tier-table">
+                <tbody>
+                    <tr><td>1 introduction to a business</td><td>$299 once</td></tr>
+                    <tr><td>3 introductions</td><td>$799 once</td></tr>
+                    <tr><td>Monthly fee, once you're partners</td><td>We give you a price first</td></tr>
+                </tbody>
+            </table>
+            <ul class="tick-list">
+                <li><strong>An introduction is to a business, not a customer.</strong> If we don't make one within 90 days, you get your money back.</li>
+                <li><strong>The monthly fee depends on the work.</strong> We base it on how many enquiries we expect and what your jobs are usually worth, and show you how we worked it out. It's an estimate, not a promise of enquiries or sales.</li>
+                <li><strong>Partnerships run for 3 months, then renew automatically.</strong> We remind you before each renewal, and you can cancel by email.</li>
+                <li><strong>We only make the introduction.</strong> We don't quote, do or supervise the work.</li>
+                <li><strong>No GST is charged.</strong> We're not currently registered for GST, so prices are as displayed.</li>
+            </ul>
+        </div>
     </div>
 </section>
 
@@ -327,7 +350,7 @@
             <a href="mailto:grow@fourfoxes.com.au" data-cta="email">grow@fourfoxes.com.au</a>
         </div>
     </div>
-    <p class="footer-copy">Last updated 21 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
+    <p class="footer-copy">Last updated 27 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
 </footer>
 
 <script>
