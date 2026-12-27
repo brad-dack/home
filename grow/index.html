@@ -72,7 +72,11 @@
         .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 1.1rem; }
         .steps li { counter-increment: step; position: relative; padding-left: 3rem; font-size: 17px; color: var(--navy); line-height: 1.5; min-height: 2rem; padding-top: 0.15rem; }
         .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--fox); color: var(--white); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-        .steps li small { display: block; font-size: 14px; color: var(--text-mid); }
+        .steps li strong { font-weight: 600; }
+        .steps li small { display: block; font-size: 15px; color: var(--text-mid); }
+        .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 0.6rem; }
+        .ways > div { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; font-size: 15px; color: var(--text-mid); }
+        .ways b { display: block; font-weight: 600; color: var(--fox-text); margin-bottom: 0.2rem; }
 
         #monthly { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
         .tick-list.monthly-list { font-size: 17px; gap: 10px; color: var(--navy); }
@@ -226,9 +230,15 @@
         <div class="section-divider"></div>
         <h2>How it works</h2>
         <ol class="steps">
-            <li>You finish a job or make a sale.<small>Add the customer in 10 seconds, or connect your job software. Shop or cafe? We set you up with QR codes and cards your customers can scan.</small></li>
-            <li>We ask your customer for a review.<small>By text after the job, or with a QR code at the counter.</small></li>
-            <li>We reply to your reviews and keep your Google page up to date.</li>
+            <li><strong>We check your Google page, free.</strong><small>We compare it with the top 3 near you and email you what we find. Then you decide if you want our help.</small></li>
+            <li><strong>We get you set up.</strong><small>You give us access to your Google page. We fix what's wrong or missing, and make your details match on other sites.</small></li>
+            <li><strong>Your customers get asked for a review.</strong>
+                <div class="ways">
+                    <div><b>You go to them</b>Trades, cleaners, mobile services. After each job, add your customer's first name and mobile, or connect your job software. We text them from your business with a link to review you on Google.</div>
+                    <div><b>They come to you</b>Shops, cafes, salons. We set you up with a QR code for the counter and cards to hand out. Your customer scans one with their phone and leaves a review.</div>
+                </div>
+            </li>
+            <li><strong>We look after the rest, every month.</strong><small>We reply to your reviews, add posts and photos, and email you your new reviews and calls from Google.</small></li>
         </ol>
     </div>
 </section>
@@ -434,7 +444,7 @@
             <a href="mailto:grow@fourfoxes.com.au" data-cta="email">grow@fourfoxes.com.au</a>
         </div>
     </div>
-    <p class="footer-copy">Last updated 21 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
+    <p class="footer-copy">Last updated 27 December 2026 · © 2026 Four Foxes Consulting. ABN 78 538 005 810 · Perth, Western Australia</p>
 </footer>
 
 <script>
